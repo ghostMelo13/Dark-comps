@@ -11,6 +11,8 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  // Put Prettier last to disable conflicting formatting rules
+  ...compat.extends("prettier"),
   {
     ignores: [
       "node_modules/**",
