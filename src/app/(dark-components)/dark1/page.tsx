@@ -26,7 +26,7 @@ export default function DarkAccordion() {
       totalDuration += step.duration;
     }
     keyframes.push(1);
-    console.log("keyframes", keyframes);
+    // console.log("keyframes", keyframes);
 
     const times = [
       0,
@@ -39,7 +39,7 @@ export default function DarkAccordion() {
       ),
       1,
     ];
-    console.log("times", times);
+    // console.log("times", times);
 
     return { keyframes, times, totalDuration };
   }, []);
@@ -143,7 +143,7 @@ export default function DarkAccordion() {
               className={cn(
                 "bg-[#141616] p-1 rounded-full flex items-center justify-center cursor-pointer z-10",
                 open &&
-                  "shadow-[0px_0px_9px_1px_rgba(255,_255,_255,_0.25)]"
+                "shadow-[0px_0px_9px_1px_rgba(255,_255,_255,_0.25)]"
               )}
               onClick={() => setOpen((prev) => !prev)}
             >
