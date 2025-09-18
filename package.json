@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "format:src": "prettier --write src/**/*.{ts,tsx,css,md}"
   },
   "dependencies": {
     "clsx": "^2.1.1",
