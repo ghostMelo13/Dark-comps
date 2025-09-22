@@ -1,3 +1,4 @@
+// --- Animated Checkbox ---
 "use client"
 import { cn } from "@/lib/utils";
 import { motion, useAnimate } from "motion/react";

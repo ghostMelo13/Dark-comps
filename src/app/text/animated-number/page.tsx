@@ -1,5 +1,5 @@
 "use client"
-import { motion } from 'motion/react';
+import { motion, spring } from 'motion/react';
 
 
 export default function AnimatedNumber() {
@@ -19,11 +19,11 @@ export default function AnimatedNumber() {
             className='flex flex-col'
             initial={{ opacity: 1 }}
             animate={{ transform: 'translateY(-80%)' }}
-            transition={{ ease: 'linear', duration: 2 }}
+            transition={{ ease: 'easeOut', type: "spring", duration: 1.4 }}
           >
             {ZT9.map((Num, idx) => (
               <motion.span
-                className='text-6xl'
+                className='text-6xl text-zinc-50'
                 key={idx}
               >{Num}</motion.span>
             ))}

@@ -1,3 +1,4 @@
+// --- Vertical Nav Menu ---
 "use client"
 import NavMenu from "@/components/custom/vertical-nav";
 import { cn } from "@/lib/utils";
