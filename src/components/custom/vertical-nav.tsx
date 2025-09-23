@@ -83,9 +83,9 @@ export default function NavMenu() {
       // })
       itemRefs.current.map((el, index) => {
         if (!el) return;
-        if (index < clickedIndex) return animate(el, { y: -20, opacity: 0 }, { transition: spring });
-        if (index === clickedIndex) return animate(el, { y: toTopY, opacity: 1 }, { transition: spring });
-        return animate(el, { y: 20, opacity: 0 }, { transition: spring });
+        if (index < clickedIndex) return animate(el, { y: -20, opacity: 0 }, spring);
+        if (index === clickedIndex) return animate(el, { y: toTopY, opacity: 1 }, spring);
+        return animate(el, { y: 20, opacity: 0 }, spring);
       })
     );
   };
@@ -94,7 +94,7 @@ export default function NavMenu() {
     setActiveIndex(null);
     const spring = { type: "spring", stiffness: 520, damping: 36, mass: 0.7 } as const;
     await Promise.all(
-      itemRefs.current.map((el) => el && animate(el, { y: 0, opacity: 1 }, { transition: spring }))
+      itemRefs.current.map((el) => el && animate(el, { y: 0, opacity: 1 }, spring))
     );
   };
 
@@ -148,7 +148,7 @@ function NavRow({ index, label, isActive, register, onClick, onBack }: {
         </div>
       )}
 
-      <div className="hover:text-zinc-200/80 cursor-pointer" onClick={onClick}>{label}</div>
+      <div className="hover:text-zinc-200/80 text-zinc-100 cursor-pointer" onClick={onClick}>{label}</div>
     </motion.div>
   );
 }
