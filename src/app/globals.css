@@ -116,7 +116,30 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+}
+
+pre.shiki.shiki-themes {
+  border-radius: 0px !important;
+  background-color: #141414 !important;
+}
+
+pre>span.languageLabel {
+  display: none;
+}
+
+/* Hide scrollbars but keep scrollability */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE/Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  /* Chrome/Safari */
 }

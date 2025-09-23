@@ -51,7 +51,9 @@ export default function MagneticFilingsCard() {
   const my = useMotionValue(0);
   const mxSpring = useSpring(mx, { stiffness: 250, damping: 29, mass: 0.6 });
   const mySpring = useSpring(my, { stiffness: 250, damping: 29, mass: 0.6 });
-  const hover = useMotionValue<number>(0);
+  const hoverMV = useMotionValue<number>(0);
+  const hoverSpring = useSpring(hoverMV, { stiffness: 200, damping: 24, mass: 0.6 });
+
 
   const handlePointerMove = useCallback((e: React.PointerEvent) => {
     if (!cardRef.current) return
@@ -61,11 +63,11 @@ export default function MagneticFilingsCard() {
   }, [mx, my])
 
   const handlePointerEnter = () => {
-    hover.set(1)
+    hoverMV.set(1)
   }
 
   const handlePointerLeave = () => {
-    hover.set(0)
+    hoverMV.set(0)
   }
 
   return (
@@ -95,7 +97,7 @@ export default function MagneticFilingsCard() {
           onPointerLeave={handlePointerLeave}
         >
           {filings.map((p, i) => (
-            <Filing key={i} x={p.x} y={p.y} mx={mxSpring} my={mySpring} hover={hover} />
+            <Filing key={i} x={p.x} y={p.y} mx={mxSpring} my={mySpring} hover={hoverSpring} />
           ))}
         </div>
       </Card>
