@@ -119,12 +119,14 @@ function AnimatedCheckboxComponent({ displayText }: { displayText: string }) {
           />
         </svg>
 
-        {/* Blue box scaling in */}
+        {/* Chcck- box bg scaling in */}
         <motion.div
           initial={{ scale: 0 }}
           ref={boxSc}
           className="absolute top-[2px] left-[2px] w-[20px] h-[20px] bg-[#f7f7f7] rounded-[5px] flex justify-center items-center"
         >
+          <div className="absolute -top-0 -left-0 w-[100%] h-[100%] blur-xl bg-[#f7f7f7]/50" />
+          <div className="absolute -top-0 -left-0 w-[100%] h-[100%] blur-xl bg-[#f7f7f7]/50" />
           {/* Checkmark tick path */}
           <svg
             width="12"
