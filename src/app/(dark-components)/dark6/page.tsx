@@ -29,10 +29,15 @@ export default function DarkComponent6() {
       <div className="relative w-[70%] min-h-[80%] border border-zinc-700 border-dashed flex flex-col items-center justify-center">
         <MotionConfig transition={{ type: 'spring', duration: 0.5, bounce: 0.2 }}>
           <div className="relative flex h-[500px] w-full flex-col items-center justify-center">
-            <ul className="grid grid-cols-2 gap-4">
-              <AnimatePresence>
-                {!readyToRemove &&
-                  imagesToShow.map((image) => {
+            {!readyToRemove && (
+              <motion.ul
+                initial={{ opacity: 0, filter: 'blur(4px)' }}
+                animate={{ opacity: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, filter: 'blur(4px)' }}
+                className="grid grid-cols-2 gap-4"
+              >
+                <AnimatePresence mode='popLayout'>
+                  {imagesToShow.map((image) => {
                     const isSelected = imagesToRemove.includes(image);
 
                     return (
@@ -78,7 +83,7 @@ export default function DarkComponent6() {
                           }}
                         >
                           <motion.img
-                            layoutId={`image-${image}`}
+                            layoutId={!removed ? `image-${image}` : undefined}
                             className="rounded-xl"
                             alt="A guy"
                             src={`https://animations-on-the-web-git-how-i-use-3066e1-emilkowalski-s-team.vercel.app/how-i-use-framer-motion/why-framer-motion/${image}.webp`}
@@ -88,9 +93,11 @@ export default function DarkComponent6() {
                         </button>
                       </motion.li>
                     );
-                  })}
-              </AnimatePresence>
-            </ul>
+                  })}``
+                </AnimatePresence>
+              </motion.ul>
+            )}
+
 
             <AnimatePresence>
               {imagesToRemove.length > 0 && !readyToRemove ? (
@@ -164,7 +171,7 @@ export default function DarkComponent6() {
                 </button>
               </div>
             ) : null}
-            <AnimatePresence>
+            <AnimatePresence initial={false}>
               {readyToRemove ? (
                 <div className="absolute top-[95%] right-[0%] z-10 h-[114px] w-24 -translate-y-1/2">
                   <motion.div
@@ -181,9 +188,9 @@ export default function DarkComponent6() {
                     className="absolute top-[-60px] flex w-full flex-col-reverse items-center"
                   >
                     {imagesToRemove.map((image, index) => (
-                      <li key={image} className="flex h-1 items-center gap-2">
+                      <motion.li key={image} className="flex h-1 items-center gap-2">
                         <motion.img
-                          layoutId={`image-${image}`}
+                          layoutId={!removed ? `image-${image}` : undefined}
                           alt="A guy"
                           className="rounded"
                           src={`https://animations-on-the-web-git-how-i-use-3066e1-emilkowalski-s-team.vercel.app/how-i-use-framer-motion/why-framer-motion/${image}.webp`}
@@ -196,13 +203,13 @@ export default function DarkComponent6() {
                                 : -1 * (imagesToRemove.length - index + 1) * 4,
                           }}
                         />
-                      </li>
+                      </motion.li>
                     ))}
                   </motion.div>
                   <motion.div
                     initial={{ opacity: 0, }}
                     animate={{ opacity: 1, }}
-                    exit={{ opacity: 0, }}
+                    exit={{ opacity: 0, filter: 'blur(6px)', transition: { duration: 0, delay: 0 } }}
                     transition={{ delay: 0.175, duration: 0 }}
                     className="absolute bottom-[0] left-[3px] h-full w-[90px]"
                   >
