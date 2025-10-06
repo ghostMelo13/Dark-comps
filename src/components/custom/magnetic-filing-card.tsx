@@ -71,9 +71,9 @@ export default function MagneticFilingsCard() {
   }
 
   return (
-    <div className="bg-zinc-800 p-8 flex items-center justify-center">
-      <Card className="w-fit p-6 bg-card">
-        <div className="flex items-center justify-between mb-6">
+    <div className="bg-transparent p-8 flex items-center justify-center">
+      <Card className="w-fit p-0 bg-black border border-dashed rounded-[0px] border-zinc-800">
+        {/* <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-medium text-foreground">Magnetic filings</h2>
           <div className="flex items-center gap-2">
             <Button variant="secondary" size="sm" className="bg-primary text-primary-foreground">
@@ -87,11 +87,11 @@ export default function MagneticFilingsCard() {
               <Info className="w-4 h-4" />
             </Button>
           </div>
-        </div>
+        </div> */}
 
         <div
           ref={cardRef}
-          className="relative w-[400px] h-[400px] bg-gray-900 rounded-lg overflow-hidden"
+          className="relative w-[400px] h-[400px] bg-black rounded-[0px]"
           onPointerMove={handlePointerMove}
           onPointerEnter={handlePointerEnter}
           onPointerLeave={handlePointerLeave}
@@ -99,7 +99,18 @@ export default function MagneticFilingsCard() {
           {filings.map((p, i) => (
             <Filing key={i} x={p.x} y={p.y} mx={mxSpring} my={mySpring} hover={hoverSpring} />
           ))}
+          <div className="absolute -top-[1px] -left-[1px] w-[10px] h-[10px] border-t border-l border-zinc-500 z-10" />
+          <div className="absolute -top-[1px] -right-[1px] w-[10px] h-[10px] border-t border-r border-zinc-500 z-10" />
+          <div className="absolute -bottom-[1px] -right-[1px] w-[10px] h-[10px] border-b border-r border-zinc-500 z-10" />
+          <div className="absolute -bottom-[1px] -left-[1px] w-[10px] h-[10px] border-b border-l border-zinc-500 z-10" />
+          <div className="border-none h-[8rem] bg-black w-full absolute bottom-0 text-white">
+            <div className="mt-2 ml-3 text-lg font-medium text-zinc-400">Developers</div>
+            <div className="mt-3 ml-3 text-sm font-normal text-zinc-100">
+              Debugging logic is easy—debugging vibes is harder
+            </div>
+          </div>
         </div>
+
       </Card>
     </div>
   )

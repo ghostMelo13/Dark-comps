@@ -139,6 +139,10 @@ pre>span.languageLabel {
   /* Firefox */
 }
 
+.font-mono {
+  font-family: var(--font-mono);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
   /* Chrome/Safari */

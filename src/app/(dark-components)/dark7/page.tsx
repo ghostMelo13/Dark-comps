@@ -8,7 +8,7 @@ export default function DarkComponent7() {
   const Num = "25342940388";
   return (
     <ShowcaseContainer>
-      <div className='border border-rose-500 h-16 min-w-[10rem] overflow-hidden'>
+      <div className=' h-16 min-w-[10rem] overflow-hidden'>
         {/* {Num.split('').map((Num, idx) => (
             <motion.span
               key={idx}
