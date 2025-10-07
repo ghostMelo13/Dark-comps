@@ -7,7 +7,9 @@ export default function Home() {
 
   return (
     <main className="flex flex-col justify-start items-center bg-zinc-950 text-zinc-300 min-h-screen">
-      <div className="font-mono font-normal mt-14">Dark UI Components</div>
+      <div className="font-mono font-normal mt-14">
+        Dark UI Components
+      </div>
       <div className="comps-contain mt-10 w-full max-w-7xl grid grid-cols-4 gap-3">
         {components.map((comp, index) => (
           <Link key={index} href={`/dark-anim/${comp.slug}`}>
@@ -18,7 +20,9 @@ export default function Home() {
               <span className="opacity-0 group-hover:opacity-100 w-2 h-2 border-l border-b border-zinc-300 absolute -bottom-[1px] -left-[1px]" />
               <span className="opacity-0 group-hover:opacity-100 w-2 h-2 border-r border-b border-zinc-300 absolute -bottom-[1px] -right-[1px]" />
               {/* decorative elems */}
-              {comp.title}
+              <span className="group-hover:text-zinc-500">
+                {comp.title}
+              </span>
             </li>
           </Link>
         ))}
