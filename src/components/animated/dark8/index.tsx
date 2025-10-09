@@ -1,5 +1,5 @@
 //  ---- Huly CTA Button ----
-"use client"
+"use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useRef, useState, type PointerEvent } from "react";
@@ -12,7 +12,11 @@ export default function DarkComponent7() {
   const y = useMotionValue(0);
 
   // Create spring values for smooth animation
-  const springX = useSpring(0, { stiffness: 750, damping: 45, bounce: 0 });
+  const springX = useSpring(0, {
+    stiffness: 750,
+    damping: 45,
+    bounce: 0,
+  });
 
   function pointerMove(e: PointerEvent<HTMLButtonElement>) {
     const bounds = buttonRef?.current?.getBoundingClientRect();
@@ -26,15 +30,15 @@ export default function DarkComponent7() {
       // Update motion values
       x.set(mouseX);
       y.set(mouseY);
-      springX.set((e.clientX - bounds.left) - 20);
-      setXOff((e.clientX - bounds.left));
+      springX.set(e.clientX - bounds.left - 20);
+      setXOff(e.clientX - bounds.left);
     }
-
   }
 
   return (
     <ShowcaseContainer>
-      <div className="flex flex-col">{xOff}
+      <div className="flex flex-col">
+        {xOff}
         <button
           ref={buttonRef}
           className="relative py-[8px] px-16 rounded-full bg-[#d1d1d1] overflow-hidden"
@@ -42,7 +46,7 @@ export default function DarkComponent7() {
         >
           <motion.div
             style={{
-              x: springX
+              x: springX,
             }}
             className="absolute z-10 -left-[5rem] flex w-[204px] items-center justify-center"
           >
@@ -58,9 +62,11 @@ export default function DarkComponent7() {
               x: springX
             }}
           /> */}
-          <span className="relative z-10 text-sm font-medium text-black">Not average button</span>
+          <span className="relative z-10 text-sm font-medium text-yellow-900">
+            Not average button
+          </span>
         </button>
       </div>
     </ShowcaseContainer>
-  )
+  );
 }
