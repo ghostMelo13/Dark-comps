@@ -87,8 +87,16 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     title: "Multi Step Loader",
     day: 11,
     tags: ["motion", "background"],
-    createdAt: "2025-10-1",
+    createdAt: "2025-10-11",
     load: () => import("../animated/dark11/index"),
+  },
+  {
+    slug: "dark12",
+    title: "Base CTA Button",
+    day: 11,
+    tags: ["motion", "background"],
+    createdAt: "2025-10-12",
+    load: () => import("../animated/dark12/page"),
   },
 ];
 
