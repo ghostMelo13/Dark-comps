@@ -57,7 +57,8 @@ export default function MultiStepLoader() {
   return (
     <ShowcaseContainer>
       <AnimatePresence>
-        <button
+        <motion.button
+          whileTap={{ scale: 0.97 }}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           onClick={handleCtaClick}
@@ -83,7 +84,7 @@ export default function MultiStepLoader() {
             <TriangleSVG />
           </motion.div>
           <span className="block font-medium">Start Shipping</span>
-        </button>
+        </motion.button>
       </AnimatePresence>
     </ShowcaseContainer>
   );
