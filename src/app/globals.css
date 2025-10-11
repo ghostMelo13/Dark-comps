@@ -12,7 +12,9 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary-foreground: var(
+    --sidebar-primary-foreground
+  );
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
@@ -127,7 +129,7 @@ pre.shiki.shiki-themes {
   background-color: #141414 !important;
 }
 
-pre>span.languageLabel {
+pre > span.languageLabel {
   display: none;
 }
 
@@ -146,4 +148,31 @@ pre>span.languageLabel {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
   /* Chrome/Safari */
+}
+
+.masked-text {
+  position: relative;
+  color: white;
+
+  /* Use the animated div as the mask source */
+  mask-image: radial-gradient(
+    circle at center,
+    black 10%,
+    transparent 80%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    black 10%,
+    transparent 80%
+  );
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+
+  /* Allow the mask to move dynamically */
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.mask-circle {
+  pointer-events: none; /* so it doesn't block interactions */
 }
