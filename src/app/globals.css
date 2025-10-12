@@ -124,6 +124,19 @@
   }
 }
 
+@layer utilities {
+  .bg-pattern-lines {
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--pattern-fg, #e5e7eb) 0,
+      var(--pattern-fg, #e5e7eb) 1px,
+      transparent 0,
+      transparent 50%
+    );
+    background-size: 10px 10px;
+  }
+}
+
 pre.shiki.shiki-themes {
   border-radius: 0px !important;
   background-color: #141414 !important;
@@ -148,31 +161,4 @@ pre > span.languageLabel {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
   /* Chrome/Safari */
-}
-
-.masked-text {
-  position: relative;
-  color: white;
-
-  /* Use the animated div as the mask source */
-  mask-image: radial-gradient(
-    circle at center,
-    black 10%,
-    transparent 80%
-  );
-  -webkit-mask-image: radial-gradient(
-    circle at center,
-    black 10%,
-    transparent 80%
-  );
-  mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
-
-  /* Allow the mask to move dynamically */
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
-}
-
-.mask-circle {
-  pointer-events: none; /* so it doesn't block interactions */
 }

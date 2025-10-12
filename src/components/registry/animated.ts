@@ -106,6 +106,14 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-10-13",
     load: () => import("../animated/dark13/page"),
   },
+  {
+    slug: "dark14",
+    title: "Cursor Aware Card",
+    day: 11,
+    tags: ["motion", "background"],
+    createdAt: "2025-10-14",
+    load: () => import("../animated/dark14/page"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(
