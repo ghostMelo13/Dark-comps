@@ -162,3 +162,28 @@ pre > span.languageLabel {
   display: none;
   /* Chrome/Safari */
 }
+
+/* Dark minimal scrollbar */
+.scrollbar-dark {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #3f3f46 transparent;
+}
+
+.scrollbar-dark::-webkit-scrollbar {
+  width: 8px; /* Chrome/Safari/Edge */
+}
+
+.scrollbar-dark::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-dark::-webkit-scrollbar-thumb {
+  background-color: #3f3f46; /* zinc-700 */
+  border-radius: 9999px;
+  border: 2px solid transparent; /* makes the thumb slimmer */
+  background-clip: padding-box;
+}
+
+.scrollbar-dark:hover::-webkit-scrollbar-thumb {
+  background-color: #52525b; /* zinc-600 on hover */
+}
