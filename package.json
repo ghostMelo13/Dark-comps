@@ -9,7 +9,8 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "format:src": "prettier --write src/**/*.{ts,tsx,css,md}"
+    "format:src": "prettier --write src/**/*.{ts,tsx,css,md}",
+    "new:animated": "node scripts/new-animated.js"
   },
   "dependencies": {
     "@paper-design/shaders-react": "^0.0.54",
