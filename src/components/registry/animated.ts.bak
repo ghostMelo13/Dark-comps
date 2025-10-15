@@ -93,7 +93,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
   {
     slug: "dark12",
     title: "Base CTA Button",
-    day: 11,
+    day: 12,
     tags: ["motion", "background"],
     createdAt: "2025-10-12",
     load: () => import("../animated/dark12/index"),
@@ -101,7 +101,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
   {
     slug: "dark13",
     title: "Lamp Card",
-    day: 11,
+    day: 13,
     tags: ["motion", "background"],
     createdAt: "2025-10-13",
     load: () => import("../animated/dark13/index"),
@@ -109,7 +109,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
   {
     slug: "dark14",
     title: "Cursor Aware Card",
-    day: 11,
+    day: 14,
     tags: ["motion", "background"],
     createdAt: "2025-10-14",
     load: () => import("../animated/dark14/index"),
@@ -117,10 +117,18 @@ export const darkRegistry: AnimatedComponentMeta[] = [
   {
     slug: "dark15",
     title: "SpotifyScroll",
-    day: 12,
+    day: 15,
     tags: ["motion", "background"],
     createdAt: "2025-10-13",
     load: () => import("../animated/dark15/index"),
+  },
+  {
+    slug: "dark16",
+    title: "Context Menu",
+    day: 16,
+    tags: ["motion", "background"],
+    createdAt: "2025-10-13",
+    load: () => import("../animated/dark16/index"),
   },
 ];
 
