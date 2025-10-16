@@ -10,7 +10,7 @@ const STATUS = {
   FAILURE: "warning",
 };
 
-export default function Dark17() {
+export default function StatusChips() {
   const [status, setStatus] = useState(STATUS.PROGRESS);
   return (
     <ShowcaseContainer>
@@ -18,15 +18,18 @@ export default function Dark17() {
         <div
           className={`absolute top-8 inline-flex items-center px-5 py-2 rounded-full font-medium`}
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             {/* {icons[status]} */}
             {status === STATUS.PROGRESS && (
               <motion.div
+                key="progress"
+                layoutId="status"
                 role="status"
-                className="z-20 inline-flex items-center gap-2 px-5 py-2 rounded-full font-medium bg-[#163d5fa0] text-[#4dafff]"
-                initial={{ x: 0, width: "30%" }}
-                animate={{ x: 0, width: "100%" }}
-                transition={{ duration: 0.4 }}
+                className="z-20 inline-flex items-center gap-2 px-5 py-2 rounded-full font-medium bg-[#2a6a816b] text-[#4dafff]"
+                initial={{ x: 0, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: 0, opacity: 0, transition: { duration: 0.15 } }}
+                transition={{ duration: 0.2 }}
               >
                 <svg
                   aria-hidden="true"
@@ -44,7 +47,12 @@ export default function Dark17() {
                     fill="currentFill"
                   />
                 </svg>
-                <motion.span className="text-cyan-600">
+                <motion.span
+                  initial={{ scale: 0.5, opacity: 0.7, filter: 'blur(6px)', y: -10 }}
+                  animate={{ scale: 1, opacity: 1, filter: 'blur(0px)', y: 0 }}
+                  transition={{ duration: 0.3, ease: 'easeOut' }}
+                  className="text-cyan-600"
+                >
                   Processing
                 </motion.span>
                 <span className="sr-only">Loading...</span>
@@ -52,9 +60,12 @@ export default function Dark17() {
             )}
             {status === STATUS.FAILURE && (
               <motion.div
-                // variants={jerkAnimation}
-                // initial="initial"
-                // animate="animate"
+                key="failure"
+                layoutId="status"
+                initial={{ y: -8, opacity: 0, scale: 0.98 }}
+                animate={{ y: 0, opacity: 1, scale: 1 }}
+                exit={{ y: 8, opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.28 }}
                 className="z-20 inline-flex items-center gap-2 px-5 py-2 rounded-full font-medium bg-[#ffe2e2] text-[#ff3f3f]"
               >
                 <svg
@@ -74,7 +85,15 @@ export default function Dark17() {
               </motion.div>
             )}
             {status === STATUS.SUCCESS && (
-              <motion.div className="z-20 inline-flex items-center gap-2 px-5 py-2 rounded-full font-medium bg-[#d9f4e4] text-[#37c470]">
+              <motion.div
+                key="success"
+                layoutId="status"
+                className="z-20 inline-flex items-center gap-2 px-5 py-2 rounded-full font-medium bg-[#d9f4e4] text-[#37c470]"
+                initial={{ y: 8, opacity: 0, scale: 0.9 }}
+                animate={{ y: 0, opacity: 1, scale: 1 }}
+                exit={{ y: -8, opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3 }}
+              >
                 <motion.svg
                   className=""
                   width="18"
