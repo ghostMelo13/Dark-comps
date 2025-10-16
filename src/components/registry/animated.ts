@@ -132,11 +132,27 @@ export const darkRegistry: AnimatedComponentMeta[] = [
   },
   {
     slug: "dark17",
-    title: "Day 17 comp",
+    title: "Status Chips",
     day: 17,
     tags: ["motion", "background"],
     createdAt: "2025-10-15",
     load: () => import("../animated/dark17/index"),
+  },
+  {
+    slug: "dark18",
+    title: "Swipe Actions",
+    day: 18,
+    tags: ["motion", "background"],
+    createdAt: "2025-10-16",
+    load: () => import("../animated/dark18/index"),
+  },
+  {
+    slug: "dark19",
+    title: "IOS Brightness Slider",
+    day: 19,
+    tags: ["motion", "background"],
+    createdAt: "2025-10-16",
+    load: () => import("../animated/dark19/index"),
   },
 ];
 

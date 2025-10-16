@@ -4,7 +4,7 @@
   "singleQuote": false,
   "semi": true,
   "trailingComma": "es5",
-  "printWidth": 70,
+  "printWidth": 90,
   "endOfLine": "lf",
   "bracketSpacing": true,
   "overrides": [
