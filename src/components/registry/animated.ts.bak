@@ -146,6 +146,14 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-10-16",
     load: () => import("../animated/dark18/index"),
   },
+  {
+    slug: "dark19",
+    title: "IOS Brightness Slider",
+    day: 19,
+    tags: ["motion", "background"],
+    createdAt: "2025-10-16",
+    load: () => import("../animated/dark19/index"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(
