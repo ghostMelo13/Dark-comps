@@ -162,6 +162,16 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-10-17",
     load: () => import("../animated/dark20/index"),
   },
+  {
+    slug: "dark21",
+    title: "Smooth Typewriter Effect",
+    description:
+      "A smooth typewriter effect with character-by-character animation and blinking cursor",
+    day: 21,
+    tags: ["motion", "text", "animation"],
+    createdAt: "2025-10-18",
+    load: () => import("../animated/dark21/index"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(
