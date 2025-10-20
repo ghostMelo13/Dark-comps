@@ -156,7 +156,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
   },
   {
     slug: "dark20",
-    title: "day 20",
+    title: "Chip Options",
     day: 20,
     tags: ["motion", "background"],
     createdAt: "2025-10-17",
@@ -174,7 +174,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
   },
   {
     slug: "dark22",
-    title: "Day 22 comp",
+    title: "Dark UI - CTA Button",
     day: 22,
     tags: ["motion", "background"],
     createdAt: "2025-10-19",

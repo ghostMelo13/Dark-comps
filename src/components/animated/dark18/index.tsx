@@ -1,54 +1,114 @@
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
 import { cn } from "@/lib/utils";
-import { motion, useSpring, useTransform } from "motion/react";
-import { useRef, useState } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 export default function SwipeActions() {
   const [disabled, setDisabled] = useState(false);
-  const [xOff, setXOff] = useState(0);
-  const [yOff, setYOff] = useState(0);
+  const [leftXOff, setLeftXOff] = useState(0);
+  const [rightXOff, setRightXOff] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  // const springX = useSpring(140, {
-  //   stiffness: 750,
-  //   damping: 45,
-  //   bounce: 0,
-  // });
-  // const springY = useSpring(160, {
-  //   stiffness: 750,
-  //   damping: 45,
-  //   bounce: 0,
-  // });
+  const offsetX = useMotionValue(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const startX = useRef(0);
+
+  // Add spring values
+  const leftSpring = useSpring(0, {
+    stiffness: 300,
+    damping: 30,
+    restDelta: 0.01,
+  });
+
+  const rightSpring = useSpring(0, {
+    stiffness: 300,
+    damping: 30,
+    restDelta: 0.01,
+  });
+
   // const xDiff = useTransform(springX, [0, 140, 286], [-15, 0, 15]); // Adjust range as needed
   // const yDiff = useTransform(springY, [0, 160, 318], [-15, 0, 15]); // Slightly less rotation for glow
-  // function pointerMove(e: any) {
-  //   // setXOff(e.clientX);
-  //   const bounds = containerRef?.current?.getBoundingClientRect();
-  //   // console.log("e", e.clientX, e.clientY);
-  //   // console.log("bounds-", bounds.left, bounds.top);
-  //   // console.log("ref-", bounds);
-  //   if (bounds) {
-  //     const mouseX = e.clientX - bounds.left;
-  //     const mouseY = e.clientY - bounds.top;
 
-  //     springX.set(e.clientX - bounds.left);
-  //     springY.set(e.clientY - bounds.top);
-  //     setYOff(e.clientY - bounds.top);
+  const handleMouseDown = (e) => {
+    setIsDragging(true);
+    startX.current = e.clientX;
+  };
 
-  //     setXOff(e.clientX - bounds.left);
-  //     setYOff(e.clientY - bounds.top);
-  //   }
-  // }
+  const handleMouseMove = (e) => {
+    if (!isDragging) return;
+    const delta = e.clientX - startX.current;
+    const bounds = containerRef?.current?.getBoundingClientRect();
+    // console.log(delta);
+
+    if (bounds) {
+      const containerWidth = bounds.width;
+      const containerCenter = bounds.left + containerWidth / 2;
+      const threshold = 80;
+
+      const dragDirection = delta > 0 ? "right" : "left";
+      const distanceFromCenter = Math.abs(e.clientX - containerCenter);
+      const normalizedDistance = Math.min(distanceFromCenter / (containerWidth / 2), 1);
+      console.log("dir", dragDirection, "nd", normalizedDistance);
+      if (dragDirection === "right") {
+        // Dragging right - modify leftXOff
+        setLeftXOff(normalizedDistance * 100); // Scale to 0-100
+        setRightXOff(0); // Reset right
+      } else {
+        // Dragging left - modify rightXOff
+        setRightXOff(normalizedDistance * 100); // Scale to 0-100
+        setLeftXOff(0); // Reset left
+      }
+
+      // setXOff(Math.max(0, Math.min(e.clientX - bounds.left, bounds.width)));         // Left
+      // setLeftXOff(Math.max(0, Math.min(bounds.right - e.clientX, bounds.width)));         // Right
+    }
+
+    offsetX.set(delta);
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+    offsetX.set(0); // reset on release
+  };
+
+  useEffect(() => {
+    if (isDragging) {
+      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mouseup", handleMouseUp);
+    } else {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    }
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isDragging]);
 
   return (
     <ShowcaseContainer>
-      <div className="w-full relative h-full flex items-center justify-center border border-cyan-900">
-        {yOff}
+      <div className="w-full relative h-full flex flex-col items-center justify-center border border-cyan-900">
+        {leftXOff} -- {rightXOff}
         <div
-          className="w-20 h-[24rem] border rounded-lg border-zinc-900 flex items-center justify-center"
+          className="relative w-[24rem] h-20 border rounded-lg border-zinc-900 flex items-center justify-center overflow-hidden"
           ref={containerRef}
+          onMouseDown={handleMouseDown}
         >
-          <motion.div className="h-16 w-16 bg-cyan-900 rounded-lg"></motion.div>
+          <motion.div
+            style={{
+              transform: `translateX(${leftXOff}%)`,
+              // opacity: leftXOff > 0 ? 0.8 : 0,
+            }}
+            className="absolute h-full w-full flex right-full bg-pink-700"
+          ></motion.div>
+          <motion.div
+            style={{
+              transform: `translateX(-${rightXOff}%)`,
+              // opacity: rightXOff > 0 ? 0.8 : 0,
+            }}
+            className="absolute h-full w-full flex left-full bg-cyan-900"
+          ></motion.div>
         </div>
       </div>
     </ShowcaseContainer>
