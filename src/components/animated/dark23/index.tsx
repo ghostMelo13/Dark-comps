@@ -3,11 +3,39 @@ import ShowcaseContainer from "@/components/comp-showcase-container";
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 import { Edit2 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 export default function HoldToDelete() {
   const [deleteStepper, setDeleteStepper] = useState(false);
   const [isHolding, setIsHolding] = useState(false);
+  const [isDone, setIsDone] = useState(false);
+  const holdTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Handle hold timer logic
+  useEffect(() => {
+    if (isHolding && !isDone) {
+      holdTimerRef.current = setTimeout(() => {
+        setIsDone(true);
+        setIsHolding(false);
+      }, 2000); // 2 seconds
+    } else if (!isHolding) {
+      if (holdTimerRef.current) {
+        clearTimeout(holdTimerRef.current);
+        holdTimerRef.current = null;
+      }
+    }
+  }, [isHolding, isDone]);
+
+  // Reset states when dialog closes
+  const handleCloseDialog = () => {
+    setDeleteStepper(false);
+    setIsHolding(false);
+    setIsDone(false);
+    if (holdTimerRef.current) {
+      clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+  };
 
   return (
     <div className="min-h-screen relative h-screen bg-black flex justify-center items-center">
@@ -19,50 +47,67 @@ export default function HoldToDelete() {
             <div className="absolute -top-[1px] -right-[1px] w-[10px] h-[10px] border-t border-r border-zinc-500 z-10" />
             <div className="absolute -bottom-[1px] -right-[1px] w-[10px] h-[10px] border-b border-r border-zinc-500 z-10" />
             <div className="absolute -bottom-[1px] -left-[1px] w-[10px] h-[10px] border-b border-l border-zinc-500 z-10" />
-            <div
-              className="absolute top-[10px] right-[10px]"
-              onClick={() => setDeleteStepper(false)}
-            >
+            <div className="absolute top-[10px] right-[10px]" onClick={handleCloseDialog}>
               <XIcon />
             </div>
-            <h2 className="text-white text-base font-medium">
-              Are you sure you want to delete this account ?
-            </h2>
-            <div className="text-[#797979] text-sm mt-1">
-              This action is irreversible. Hold to confirm. Your account and all
-              associated data will be permanently erased from our systems.
-            </div>
-            <div
-              className="w-full h-24 border border-dashed border-[#2B2B2B] mt-4 flex items-center justify-center relative overflow-hidden"
-              onMouseDown={() => {
-                console.log("down");
-                setIsHolding(true);
-              }}
-              onMouseUp={() => setIsHolding(false)}
-              onMouseLeave={() => setIsHolding(false)}
-            >
-              {/* Dark translucent red loading overlay */}
+            {!isDone ? (
+              <>
+                <h2 className="text-white text-base font-medium">
+                  Are you sure you want to delete this account ?
+                </h2>
+                <div className="text-[#797979] text-sm mt-1">
+                  This action is irreversible. Hold to confirm. Your account and all
+                  associated data will be permanently erased from our systems.
+                </div>
+              </>
+            ) : (
               <motion.div
-                className="absolute inset-0 bg-red-900/30 z-10"
-                initial={{ clipPath: "inset(0px 100% 0px 0px)" }}
-                animate={{
-                  clipPath: isHolding
-                    ? "inset(0px 0% 0px 0px)"
-                    : "inset(0px 100% 0px 0px)",
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="text-center"
+              >
+                <h2 className="text-red-400 text-lg font-medium mb-2">Profile Deleted</h2>
+                <div className="text-[#797979] text-sm">
+                  Your account has been permanently deleted from our systems.
+                </div>
+              </motion.div>
+            )}
+            {!isDone && (
+              <div
+                className="w-full h-24 border border-dashed border-[#2B2B2B] mt-4 flex items-center justify-center relative overflow-hidden cursor-pointer"
+                onMouseDown={() => {
+                  // console.log("down");
+                  setIsHolding(true);
                 }}
-                transition={{
-                  duration: isHolding ? 2 : 0.3,
-                  ease: "easeInOut",
-                  repeat: 0,
-                  repeatType: "reverse",
-                }}
-              />
+                onMouseUp={() => setIsHolding(false)}
+                onMouseLeave={() => setIsHolding(false)}
+              >
+                {/* Dark translucent red loading overlay */}
+                <motion.div
+                  className="absolute inset-0 bg-red-900/30 z-10"
+                  initial={{ clipPath: "inset(0px 100% 0px 0px)" }}
+                  animate={{
+                    clipPath: isHolding
+                      ? "inset(0px 0% 0px 0px)"
+                      : "inset(0px 100% 0px 0px)",
+                  }}
+                  transition={{
+                    duration: isHolding ? 2 : 0.3,
+                    ease: "easeInOut",
+                    repeat: 0,
+                    repeatType: "reverse",
+                  }}
+                />
 
-              <div className="flex items-center gap-1 relative z-0">
-                <CustomTrashIcon />
-                <span className="font-normal text-sm text-[#626262]">Hold to delete</span>
+                <div className="flex items-center gap-1 relative z-0">
+                  <CustomTrashIcon />
+                  <span className="font-normal text-sm text-[#626262]">
+                    Hold to delete
+                  </span>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       )}
