@@ -188,6 +188,14 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-10-21",
     load: () => import("../animated/dark23/index"),
   },
+  {
+    slug: "dark24",
+    title: "SVG lines with gradient",
+    day: 24,
+    tags: ["motion", "background"],
+    createdAt: "2025-10-22",
+    load: () => import("../animated/dark24/index"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(
