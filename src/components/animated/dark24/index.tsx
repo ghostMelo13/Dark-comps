@@ -14,54 +14,12 @@ export default function Dark24() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="px-4 py-2 relative rounded-md flex flex-col items-center bg-zinc-900/80 border border-zinc-700/60 max-w-[25rem]"
         >
-          <div className="flex flex-col gap-4 absolute left-0 top-[5rem]">
-            <motion.svg
-              width="155"
-              height="34"
-              viewBox="0 0 155 34"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M-5.96046e-06 0.499998L33.574 0.5L33.574 33.5L155 33.5"
-                stroke="#484848"
-              />
-              <path
-                d="M-5.96046e-06 0.499998L33.574 0.5L33.574 33.5L155 33.5"
-                stroke="url(#paint0_linear_693_399)"
-                strokeOpacity="0.8"
-              />
-              <motion.defs>
-                <motion.linearGradient
-                  id="paint0_linear_693_399"
-                  initial={{
-                    x1: "26%",
-                    x2: "8%",
-                    y1: "12%",
-                    y2: "0%",
-                  }}
-                  animate={{
-                    x1: "70%",
-                    x2: ["8%", "19%", "20%", "39%", "50%", "65%", "90%"],
-                    y1: "12%",
-                    y2: "10%",
-                  }}
-                  // transition={{
-                  //   duration: 2,
-                  //   repeat: Infinity,
-                  //   repeatType: "loop",
-                  //   ease: "linear",
-                  // }}
-
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopOpacity="0" />
-                  <stop offset="1" stopColor="white" />
-                </motion.linearGradient>
-              </motion.defs>
-            </motion.svg>
-            <M_Line />
-            <B_Line />
+          <div className="flex flex-col gap-4 absolute left-0 top-[2.6rem]">
+            <div className="absolute -left-[2rem] -top-[3rem]"><TL_Line /></div>
+            <div className="absolute -left-[2rem] top-[0rem]"><M_Line /></div>
+            <div className="rotate-x-180 absolute -left-[2rem] top-[3rem]">
+              <TL_Line />
+            </div>
           </div>
           <div className="p-px rounded-[15px] bg-zinc-800 relative w-fit overflow-hidden mt-16">
             <div className="p-2 rounded-[14px] bg-[#101010] w-fit z-20 relative">
@@ -190,31 +148,23 @@ const LogoIcon = () => (
   </svg>
 );
 
-const TL_Line = () => (
-  <motion.svg
-    width="155"
-    height="34"
-    viewBox="0 0 155 34"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M-5.96046e-06 0.499998L33.574 0.5L33.574 33.5L155 33.5" stroke="#484848" />
-    <path
-      d="M-5.96046e-06 0.499998L33.574 0.5L33.574 33.5L155 33.5"
-      stroke="url(#paint0_linear_693_399)"
-      strokeOpacity="0.8"
-    />
-    <motion.defs>
-      <motion.linearGradient
-        id="paint0_linear_693_399"
-        y1="12"
+const TL_Line = (props: React.SVGProps<SVGAElement>) => (
+  <svg width="208" height="165" viewBox="0 0 208 165" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <path d="M26 66L59.574 66L59.574 99L181 99" stroke="#484848" />
+    <path d="M26 66L59.574 66L59.574 99L181 99" stroke="url(#paint0_linear_703_388)" strokeOpacity="0.8" />
+    <defs>
+      <motion.linearGradient id="paint0_linear_703_388"
         initial={{
-          x1: "26",
-          x2: "8",
+          x1: 104,
+          x2: -30,
+          y1: 66.5,
+          y2: 66.5,
         }}
         animate={{
-          x1: "86",
-          x2: "100",
+          x1: 384,
+          x2: -30,
+          y1: 66.5,
+          y2: 66.5,
         }}
         transition={{
           duration: 2,
@@ -222,46 +172,55 @@ const TL_Line = () => (
           repeatType: "loop",
           ease: "linear",
         }}
-        // x1="25.5"
-        // x2="7.32456"
-        y2="0.00809443"
-        gradientUnits="userSpaceOnUse"
-      >
-        <stop stopOpacity="0" />
-        <stop offset="1" stopColor="white" />
+        x1="104.5"
+        x2="-30"
+        y1="66.5"
+        y2="66.5"
+        gradientUnits="userSpaceOnUse">
+        <stop offset="0.370192" stopOpacity="0" />
+        <stop offset="0.485577" stopColor="white" />
+        <stop offset="0.615385" stopColor="#777777" stopOpacity="0" />
       </motion.linearGradient>
-    </motion.defs>
-  </motion.svg>
-);
-
-const M_Line = () => (
-  <svg
-    width="156"
-    height="1"
-    viewBox="0 0 156 1"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M2.14577e-06 0.5L156 0.5" stroke="#484848" />
-    <path
-      d="M2.14577e-06 0.5L156 0.5"
-      stroke="url(#paint0_linear_693_403)"
-      strokeOpacity="0.8"
-    />
-    <defs>
-      <linearGradient
-        id="paint0_linear_693_403"
-        x1="33.4832"
-        y1="15.576"
-        x2="4.56627"
-        y2="0.357024"
-        gradientUnits="userSpaceOnUse"
-      >
-        <stop stopColor="white" stopOpacity="0" />
-        <stop offset="1" stopColor="white" />
-      </linearGradient>
     </defs>
   </svg>
+);
+
+const M_Line = (props: React.SVGProps<SVGAElement>) => (
+  <svg width="208" height="165" viewBox="0 0 208 165" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <path d="M23 83L179 83" stroke="#484848" />
+    <path d="M23 83L179 83" stroke="url(#paint0_linear_697_387)" strokeOpacity="0.8" />
+    <defs>
+      <motion.linearGradient id="paint0_linear_697_387"
+        initial={{
+          x1: 300,
+          x2: 9,
+          y1: 83,
+          y2: 83,
+        }}
+        animate={{
+          x1: 300,
+          x2: 175,
+          y1: 83,
+          y2: 83,
+        }}
+        transition={{
+          duration: 2,
+          repeat: Infinity,
+          repeatType: "loop",
+          ease: "linear",
+        }}
+        x1="300"
+        x2="175.00001"
+        y1="83"
+        y2="83"
+        gradientUnits="userSpaceOnUse">
+        <stop offset="0.833841" stopColor="white" stopOpacity="0" />
+        <stop offset="0.927392" stopColor="white" />
+        <stop offset="1" stopColor="white" stopOpacity="0" />
+      </motion.linearGradient>
+    </defs>
+  </svg>
+
 );
 
 const B_Line = () => (
@@ -296,3 +255,5 @@ const B_Line = () => (
     </defs>
   </svg>
 );
+
+
