@@ -1,29 +1,103 @@
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
 import { cn } from "@/lib/utils";
-import { motion } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+
+const msgStore = [
+  "Pulling metrics...",
+  "Significant latency increase:",
+  "Slowest traces bottleneck on ",
+  "Validating application errors...",
+  "Spike in ",
+  "Inspecting code and deployments...",
+  "No caching: ",
+  "Deploy",     //  ext- at 12:04 directly precedes service degradation 
+  "We found what is causing the problem."
+]
+const wStore = [224, 377, 407, 245, 253, 285, 292, 435, 276];
+
 
 export default function Dark25() {
+  const dyWidth = useMotionValue(0);
+  const widthSpr = useSpring(dyWidth, { stiffness: 250, damping: 35, bounce: 0 });
+  const infoRef = useRef(null);
+  const [activeMsg, setActivemsg] = useState(msgStore[0]);
+
+  useEffect(() => {
+    let count = 0;
+    const maxIterations = 9; // Change to 5 if you want exactly 5 iterations
+
+    const interval = setInterval(() => {
+      if (count >= maxIterations) {
+        clearInterval(interval);
+        return;
+      }
+
+      // Generate random width between 200-640
+      const randomWidth = Math.floor(Math.random() * (640 - 200 + 1)) + 200;
+      setActivemsg(msgStore[count]);
+      dyWidth.set(randomWidth);
+
+      count++;
+    }, 1800); // 2.5 seconds
+
+    // Cleanup function to clear interval on unmount
+    return () => clearInterval(interval);
+  }, [dyWidth])
+
   return (
     <ShowcaseContainer>
       <div className="w-full h-full flex items-center justify-center bg-zinc-200">
-        <motion.div className="pt-16 p-12 relative rounded-t-[20px] rounded-b-[40px] flex whitespace-nowrap">
+        <motion.div className="pt-4 p-3 relative rounded-t-[20px] rounded-b-[40px] flex flex-col overflow-hidden">
+          {/* Overlay - 1  */}
           <div className="overlay bg-black/3 absolute inset-0 w-full h-full"></div>
-          <div className="relative">
-            <div className="">
-              <div className="text-body text-gray-900 text-center transition-all absolute left-0 top-0 w-full">
+          {/* Overlay - 2 - Show on completion */}
+          <div className="absolute inset-0 w-full h-full transition-all opacity-0" style={{ background: 'radial-gradient(171.37% 54.35% at 50.13% 50%, rgba(4, 143, 66, 0.06) 0%, rgba(4, 143, 66, 0.00) 100%), #DBE4DF' }}></div>
+          <div className="h-6 mb-4">
+            <div className="relative">
+              <div className="text-body text-[15px] leading-[24px] tracking-[0] text-gray-900 text-center transition-all">
                 <span className="tabular-nums">0</span>% · Investigating the problem
               </div>
-            </div>
 
-            <div className="opacity-0 text-body text-[#09381A] transition-all text-center absolute left-0 top-0 w-full translate-y-16 blur-[4px]">
-              Investigation Complete
+              <div className="opacity-0 text-body text-[15px] leading-[24px] tracking-[0] text-[#09381A] transition-all text-center absolute left-0 top-0 w-full translate-y-16 blur-[4px]">
+                Investigation Complete
+              </div>
             </div>
           </div>
+          {/* capsule */}
+          <div className="relative rounded-full bg-black/12 h-[56px] w-full">
+            {/* overlay */}
+            <div className="overlay absolute inset-0 w-full h-full transition-all bg-[#048F42]/12 opacity-0"></div>
+
+            <div className="overlay absolute inset-0 w-full h-full rounded-full" style={{ background: 'linear-gradient(to top, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.64) 100%), rgba(255, 255, 255, 0.32)' }}></div>
+            {/* chip shadow - Inset & outside */}
+            <div className="overlay absolute inset-0 w-full h-full rounded-full" style={{ boxShadow: '0px -8px 16px 0px rgba(255, 255, 255, 0.48) inset, 0px 2px 8px -4px rgba(0, 0, 0, 0.06), 0px 0.5px 0.5px 0px rgba(0, 0, 0, 0.06), 0px 4px 8px 0px rgba(0, 0, 0, 0.03), 0px 32px 32px -12px rgba(0, 0, 0, 0.03), 0px 12px 16px 0px rgba(0, 0, 0, 0.06)' }}></div>
+            <div className="relative pl-4 flex items-center gap-3 whitespace-nowrap overflow-clip border border-green-700 h-full">
+              <Spinner />
+              <motion.div
+                ref={infoRef}
+                // style={{
+                //   width: widthSpr
+                // }}
+                className="text-[#070707A3] text-[15px] leading-[24px] tracking-[0]"
+              >
+                {activeMsg}
+              </motion.div>
+            </div>
+          </div>
+
         </motion.div>
       </div>
     </ShowcaseContainer>
   );
 }
+
+const Spinner = () => (
+  <div className="size-6 relative  rounded-full overflow-hidden p-[1px] flex items-center justify-center">
+    <div className="absolute w-full h-full inset-0 bg-zinc-300 [background-image:conic-gradient(at_center,transparent,var(--conic-gradient-bg-dark)_30%,transparent_45%)] animate-spin duration-[2s] ease-linear" />
+    <div className="w-[21px] h-[21px] relative left-[0.5px] bg-[#e6e6e7] rounded-full z-10" />
+  </div>
+)
 
 // https://antimetal.com/   -- For ref

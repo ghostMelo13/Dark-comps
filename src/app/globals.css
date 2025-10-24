@@ -5,8 +5,9 @@
 
 @theme {
   --conic-gradient-bg: var(--color-zinc-200);
+  --conic-gradient-bg-dark: var(--color-zinc-900);
   --conic-gradient-bg-blue: var(--color-blue-700);
-  --color-rose-600: var(--color-rose-600);
+  /* --color-rose-600: var(--color-rose-600); */
 }
 
 @theme inline {
@@ -130,13 +131,11 @@
 
 @layer utilities {
   .bg-pattern-lines {
-    background-image: repeating-linear-gradient(
-      135deg,
-      var(--pattern-fg, #e5e7eb) 0,
-      var(--pattern-fg, #e5e7eb) 1px,
-      transparent 0,
-      transparent 50%
-    );
+    background-image: repeating-linear-gradient(135deg,
+        var(--pattern-fg, #e5e7eb) 0,
+        var(--pattern-fg, #e5e7eb) 1px,
+        transparent 0,
+        transparent 50%);
     background-size: 10px 10px;
   }
 }
@@ -146,7 +145,7 @@ pre.shiki.shiki-themes {
   background-color: #141414 !important;
 }
 
-pre > span.languageLabel {
+pre>span.languageLabel {
   display: none;
 }
 
@@ -169,12 +168,14 @@ pre > span.languageLabel {
 
 /* Dark minimal scrollbar */
 .scrollbar-dark {
-  scrollbar-width: thin; /* Firefox */
+  scrollbar-width: thin;
+  /* Firefox */
   scrollbar-color: #3f3f46 transparent;
 }
 
 .scrollbar-dark::-webkit-scrollbar {
-  width: 8px; /* Chrome/Safari/Edge */
+  width: 8px;
+  /* Chrome/Safari/Edge */
 }
 
 .scrollbar-dark::-webkit-scrollbar-track {
@@ -182,12 +183,15 @@ pre > span.languageLabel {
 }
 
 .scrollbar-dark::-webkit-scrollbar-thumb {
-  background-color: #3f3f46; /* zinc-700 */
+  background-color: #3f3f46;
+  /* zinc-700 */
   border-radius: 9999px;
-  border: 2px solid transparent; /* makes the thumb slimmer */
+  border: 2px solid transparent;
+  /* makes the thumb slimmer */
   background-clip: padding-box;
 }
 
 .scrollbar-dark:hover::-webkit-scrollbar-thumb {
-  background-color: #52525b; /* zinc-600 on hover */
+  background-color: #52525b;
+  /* zinc-600 on hover */
 }
