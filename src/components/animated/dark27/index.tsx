@@ -9,54 +9,56 @@ export default function Dark27() {
 
   return (
     <ShowcaseContainer>
-      <div className="w-full h-full flex flex-col items-center justify-end">
+      <div className="w-full h-full flex flex-col items-center justify-end relative">
         <AnimatePresence mode="popLayout">
-          {!opened && (
-            <motion.button
-              layoutId="btn"
-              onClick={() => setOpened(true)}
-              whileTap={{ scale: 0.95 }}
-              className="w-[20rem] py-2 flex items-center justify-center rounded-full bg-zinc-100 text-zinc-950 mb-4"
-            >
-              <motion.span layoutId="btn-text">Receive</motion.span>
-            </motion.button>
-          )}
+          <div className="relative w-[32rem] h-[14rem]">
+            {!opened && (
+              <motion.button
+                layoutId="btn"
+                onClick={() => setOpened(true)}
+                whileTap={{ scale: 0.95 }}
+                className="w-[20rem] py-2 mx-auto absolute bottom-3 left-[6rem] flex items-center justify-center rounded-full bg-zinc-100 text-zinc-950 mb-4"
+              >
+                <motion.span>Receive</motion.span>
+              </motion.button>
+            )}
 
-          {opened && (
-            <motion.div
-              initial={{ y: 140, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 140, opacity: 0 }}
-              transition={{ bounce: 0, ease: "easeOut" }}
-              className="rounded-2xl  w-[30rem] pt-[14px] p-[20px] bg-[#0e0e0e] flex flex-col gap-2 border border-[#202123]"
-            >
-              <div className="flex justify-between items-center">
-                <h2 className="text-xl font-medium ">Confirm</h2>
-                <span className="cursor-pointer" onClick={() => setOpened(false)}>
-                  <XIcon />
-                </span>
-              </div>
-              <div className="font-medium text-base text-zinc-500">
-                Are you sure you want to receive a load of funding?
-              </div>
+            {opened && (
+              <motion.div
+                initial={{ y: 110, opacity: 1 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: 110, opacity: 0, filter: "blur(4px)" }}
+                transition={{ bounce: 0, ease: "easeOut", duration: 0.3 }}
+                className="absolute bottom-3 rounded-2xl mb-4 w-[30rem] pt-[14px] p-[20px] bg-[#0e0e0e] flex flex-col gap-2 border border-[#202123]"
+              >
+                <div className="flex justify-between items-center">
+                  <h2 className="text-xl font-medium ">Confirm</h2>
+                  <span className="cursor-pointer" onClick={() => setOpened(false)}>
+                    <XIcon />
+                  </span>
+                </div>
+                <div className="font-medium text-base text-zinc-500">
+                  Are you sure you want to receive a load of funding?
+                </div>
 
-              <div className="flex justify-between gap-2">
-                <button
-                  className="py-2 px-4 w-1/2 bg-zinc-800 text-white rounded-full"
-                  onClick={() => setOpened(false)}
-                >
-                  Cancel
-                </button>
-                <motion.button
-                  layoutId="btn"
-                  className="py-2 px-4 w-1/2 bg-zinc-100 text-zinc-950 rounded-full"
-                  onClick={() => setOpened(false)}
-                >
-                  <motion.span layoutId="btn-text">Receive</motion.span>
-                </motion.button>
-              </div>
-            </motion.div>
-          )}
+                <div className="flex justify-between gap-2">
+                  <button
+                    className="py-2 px-4 w-1/2 bg-zinc-800 text-white rounded-full"
+                    onClick={() => setOpened(false)}
+                  >
+                    Cancel
+                  </button>
+                  <motion.button
+                    layoutId="btn"
+                    className="py-2 px-4 w-1/2 bg-zinc-100 text-zinc-950 rounded-full"
+                    onClick={() => setOpened(false)}
+                  >
+                    <motion.span>Receive</motion.span>
+                  </motion.button>
+                </div>
+              </motion.div>
+            )}
+          </div>
         </AnimatePresence>
       </div>
     </ShowcaseContainer>
