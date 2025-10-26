@@ -64,3 +64,6 @@ export default function Dark27() {
     </div>
   );
 }
+
+// https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+// https://x.com/sorenblank/status/1982192826956849243
