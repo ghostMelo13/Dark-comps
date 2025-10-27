@@ -10,7 +10,7 @@ export default function Home() {
       <div className="font-mono font-normal mt-14">
         Dark UI Components
       </div>
-      <div className="comps-contain mt-10 w-full max-w-7xl grid grid-cols-4 gap-3">
+      <div className="comps-contain mt-10 w-full max-w-7xl grid grid-cols-4 gap-3 pb-12">
         {components.map((comp, index) => (
           <Link key={index} href={`/dark-anim/${comp.slug}`}>
             <li className="list-none group relative p-6 border border-dashed border-zinc-700 hover:bg-zinc-900">
