@@ -125,7 +125,7 @@ export default function Dark28() {
           </motion.div>
         </div>
       </div>
-      <div className="border border-cyan-800 w-full h-[25rem] flex items-center justify-center">
+      {/* <div className="border border-cyan-800 w-full h-[25rem] flex items-center justify-center">
         <motion.div
           className="[transform-style:preserve-3d] relative border border-amber-400"
           style={{
@@ -161,7 +161,7 @@ export default function Dark28() {
             A
           </div>
         </motion.div>
-      </div>
+      </div> */}
     </ShowcaseContainer>
   );
 }

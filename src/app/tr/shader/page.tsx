@@ -2,15 +2,16 @@
 import ShowcaseContainer from "@/components/comp-showcase-container";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
+import { filter } from "motion/react-client";
 import { useMemo, useState } from "react";
 
 const variants = {
   initial: (direction: any) => {
-    return { x: `${110 * direction}%`, opacity: 0 };
+    return { x: `${110 * direction}%`, opacity: 0, filter: "blur(4px)" };
   },
-  active: { x: "0%", opacity: 1 },
+  active: { x: "0%", opacity: 1, filter: "blur(0px)" },
   exit: (direction: any) => {
-    return { x: `${-110 * direction}%`, opacity: 0 };
+    return { x: `${-110 * direction}%`, opacity: 0, filter: "blur(4px)" };
   },
 };
 
@@ -148,20 +149,24 @@ export default function Dark22() {
   return (
     <ShowcaseContainer>
       <div className="w-full h-full flex flex-col gap-8 items-center justify-center">
-        <div className="min-h-[19rem] w-[20rem] rounded-xl border border-zinc-800 p-4 overflow-hidden">
-          <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-            <motion.div
-              key={currentStep}
-              variants={variants}
-              initial="initial"
-              animate="active"
-              exit="exit"
-              custom={direction}
-            >
-              {content}
-            </motion.div>
-          </AnimatePresence>
-          {/* {content} */}
+        <div style={{ overflow: "hidden !important" }}>
+          <div className="min-h-[19rem] w-[20rem] rounded-xl border border-zinc-800 p-4 !overflow-hidden">
+            <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+              <motion.div
+                className="overflow-hidden"
+                key={currentStep}
+                variants={variants}
+                initial="initial"
+                animate="active"
+                exit="exit"
+                custom={direction}
+                transition={{ type: "spring", bounce: 0 }}
+              >
+                {content}
+              </motion.div>
+            </AnimatePresence>
+            {/* {content} */}
+          </div>
         </div>
 
         <div className="flex gap-3 border border-zinc-800 rounded-xl cursor-pointer">
