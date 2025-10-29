@@ -32,7 +32,9 @@ export default function Dark22() {
                 <div className="text-xl font-medium text-zinc-200">Home</div>
               </div>
               <div className="text-normal font-normal text-zinc-600 mt-2">
-                This is your home tab, where you can see all your recent activity
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris at
+                ultricies nisi. In fermentum, nunc vel viverra aliquet, ante lorem
+                consequat lorem
               </div>
               <div className="flex flex-col gap-2">
                 <div
@@ -64,7 +66,9 @@ export default function Dark22() {
                 <div className="text-xl font-medium text-zinc-200">DMs</div>
               </div>
               <div className="text-normal font-normal text-zinc-600 mt-2">
-                This is your DMs tab, where you can see all your recent DMs
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris at
+                ultricies nisi. In fermentum, nunc vel viverra aliquet, ante lorem
+                consequat lorem
               </div>
 
               <div className="flex flex-col gap-2">
@@ -93,7 +97,9 @@ export default function Dark22() {
                 <div className="text-xl font-medium text-zinc-200">Projects</div>
               </div>
               <div className="text-normal font-normal text-zinc-600 mt-2">
-                This is your home tab, where you can see all your recent activity
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris at
+                ultricies nisi. In fermentum, nunc vel viverra aliquet, ante lorem
+                consequat lorem
               </div>
 
               <div className="flex flex-col gap-2">
@@ -122,7 +128,9 @@ export default function Dark22() {
                 <div className="text-xl font-medium text-zinc-200">Contact</div>
               </div>
               <div className="text-normal font-normal text-zinc-600 mt-2">
-                This is your home tab, where you can see all your recent activity
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris at
+                ultricies nisi. In fermentum, nunc vel viverra aliquet, ante lorem
+                consequat lorem
               </div>
 
               <div className="flex flex-col gap-2">
@@ -148,7 +156,7 @@ export default function Dark22() {
   return (
     <ShowcaseContainer>
       <div className="w-full h-full flex flex-col gap-8 items-center justify-center">
-        <div style={{ overflow: "hidden !important", position: 'relative' }}>
+        <div style={{ overflow: "hidden !important", position: "relative" }}>
           <div className="min-h-[19rem] w-[20rem] rounded-xl border border-zinc-800 p-4 !overflow-hidden">
             <AnimatePresence mode="popLayout" initial={false} custom={direction}>
               <motion.div
@@ -166,13 +174,13 @@ export default function Dark22() {
             </AnimatePresence>
             {/* {content} */}
           </div>
-          {direction}
+          {/* {direction} */}
         </div>
 
         <div className="flex gap-3 border border-zinc-800 rounded-xl cursor-pointer">
           <div className="pl-1 pt-1 pb-1">
             <button
-              className="relative p-2 w-full flex items-center justify-center text-base rounded-lg text-white"
+              className="relative p-2 w-full flex items-center justify-center text-base rounded-lg text-white cursor-pointer"
               onClick={() =>
                 setCurrentStep((prev) => {
                   if (prev > 0) {
@@ -199,7 +207,7 @@ export default function Dark22() {
           </div>
           <div className="p-1">
             <button
-              className="relative p-2 w-full flex items-center justify-center text-base rounded-lg text-white"
+              className="relative p-2 w-full flex items-center justify-center text-base rounded-lg text-white cursor-pointer"
               onClick={() =>
                 setCurrentStep((prev) => {
                   if (prev < 1) {
@@ -226,7 +234,7 @@ export default function Dark22() {
           </div>
           <div className="p-1">
             <button
-              className="relative p-2 w-full flex items-center justify-center text-base rounded-lg text-white"
+              className="relative p-2 w-full flex items-center justify-center text-base rounded-lg text-white cursor-pointer"
               onClick={() =>
                 setCurrentStep((prev) => {
                   if (prev < 2) {
@@ -253,7 +261,7 @@ export default function Dark22() {
           </div>
           <div className="pr-1 pt-1 pb-1">
             <button
-              className="relative p-2 w-full flex items-center justify-center text-base rounded-lg text-white"
+              className="relative p-2 w-full flex items-center justify-center text-base rounded-lg text-white cursor-pointer"
               onClick={() =>
                 setCurrentStep((prev) => {
                   if (prev < 3) {
