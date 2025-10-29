@@ -34,7 +34,6 @@ export default function Dark22() {
               <div className="text-normal font-normal text-zinc-600 mt-2">
                 This is your home tab, where you can see all your recent activity
               </div>
-
               <div className="flex flex-col gap-2">
                 <div
                   className="skeleton bg-zinc-800 h-2 rounded-full animate-pulse"
@@ -149,7 +148,7 @@ export default function Dark22() {
   return (
     <ShowcaseContainer>
       <div className="w-full h-full flex flex-col gap-8 items-center justify-center">
-        <div style={{ overflow: "hidden !important" }}>
+        <div style={{ overflow: "hidden !important", position: 'relative' }}>
           <div className="min-h-[19rem] w-[20rem] rounded-xl border border-zinc-800 p-4 !overflow-hidden">
             <AnimatePresence mode="popLayout" initial={false} custom={direction}>
               <motion.div
@@ -167,6 +166,7 @@ export default function Dark22() {
             </AnimatePresence>
             {/* {content} */}
           </div>
+          {direction}
         </div>
 
         <div className="flex gap-3 border border-zinc-800 rounded-xl cursor-pointer">
