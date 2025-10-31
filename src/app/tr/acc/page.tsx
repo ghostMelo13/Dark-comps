@@ -53,7 +53,7 @@ export default function Dark22() {
                 layout
                 transition={{ duration: 0.3, ease: "easeOut" }}
                 className={cn(
-                  "py-4 px-5 bg-[#151515] text-zinc-200 border-x border-zinc-800 cursor-pointer select-none",
+                  "py-4 px-5 bg-[#151515] text-zinc-200 border-x border-zinc-800 cursor-pointer select-none transition-all duration-300 ease-out",
                   i === 0 && "rounded-t-2xl border-t",
                   i !== acData.length - 1 && "border-b border-zinc-800",
                   i === acData.length - 1 && "rounded-b-2xl",
