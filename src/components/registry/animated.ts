@@ -260,6 +260,14 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-10-31",
     load: () => import("../animated/dark32/index"),
   },
+  {
+    slug: "dark33",
+    title: "Bouncy Input Warning",
+    day: 33,
+    tags: ["motion", "background"],
+    createdAt: "2025-11-01",
+    load: () => import("../animated/dark33/index"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(
