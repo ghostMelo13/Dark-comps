@@ -268,6 +268,22 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-11-01",
     load: () => import("../animated/dark33/index"),
   },
+  {
+    slug: "dark34",
+    title: "IOS pointer",
+    day: 34,
+    tags: ["motion", "background"],
+    createdAt: "2025-11-03",
+    load: () => import("../animated/dark34/index"),
+  },
+  {
+    slug: "dark35",
+    title: "Animated Notifications",
+    day: 35,
+    tags: ["motion", "background"],
+    createdAt: "2025-11-03",
+    load: () => import("../animated/dark35/index"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(
