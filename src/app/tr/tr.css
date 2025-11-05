@@ -1,0 +1,43 @@
+.slider-thumb {
+  width: 24px;
+  /* Adjust size as needed */
+  height: 24px;
+  border-radius: 50%;
+  /* Makes it a circle */
+  background: linear-gradient(to bottom right,
+      rgba(255, 255, 255, 0.8) 0%,
+      /* Light highlight */
+      rgba(255, 255, 255, 0.4) 40%,
+      /* Semi-transparent white */
+      rgba(200, 200, 200, 0.2) 100%
+      /* Slightly darker, more transparent */
+    );
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.7),
+    /* Inner glow/highlight */
+    0 2px 5px rgba(0, 0, 0, 0.2),
+    /* Soft shadow for depth */
+    inset 0 1px 3px rgba(255, 255, 255, 0.6);
+  /* Inner highlight for convex look */
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  /* Subtle border for definition */
+  /* For the inner circle/dot */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  /* To position the inner dot */
+}
+
+.slider-thumb::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  /* Size of the inner dot */
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  /* White inner dot */
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+  /* Small shadow for the dot */
+}
