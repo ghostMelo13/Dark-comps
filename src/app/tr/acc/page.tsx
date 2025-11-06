@@ -7,12 +7,16 @@ import { useRef, useState } from "react";
 let idCounter = 0;
 type NotificationItem = { id: number; text: string };
 
+type InpItem = { layoutId: string; placeholder: string };
+type FieldCompProps = { layoutId: string; placeholder: string; index: number };
+
 export default function Dark36() {
   const containerRef = useRef<HTMLDivElement>(null);
   // const targetRef = useRef<HTMLDivElement | null>(null);
 
   // State to hold the list of notifications
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [inps, setInps] = useState<InpItem[]>([]);
 
   // Function to add a new notification
   const addNotification = () => {
@@ -23,6 +27,15 @@ export default function Dark36() {
     };
     // Add the new notification to the top of the list
     setNotifications((prev) => [...prev, newNotification]);
+  };
+  const addInps = (placeholder: string) => {
+    const newId = idCounter++;
+    const newItem = {
+      layoutId: `id-${newId}`,
+      placeholder: placeholder,
+    };
+    // Add the new notification to the top of the list
+    setInps((prev) => [...prev, newItem]);
   };
 
   // Function to remove a notification by its ID
@@ -37,8 +50,7 @@ export default function Dark36() {
         ref={containerRef}
       >
         {/* Container for the notification list */}
-        <ul className="absolute bottom-4 w-full max-w-sm space-y-3">
-          {/* AnimatePresence handles enter/exit animations */}
+        {/* <ul className="relative bottom-4 w-full max-w-sm space-y-3">
           <AnimatePresence initial={false}>
             {notifications.map((notification) => (
               <Notification
@@ -50,20 +62,90 @@ export default function Dark36() {
               </Notification>
             ))}
           </AnimatePresence>
-        </ul>
+        </ul> */}
+        {inps.map((inp, i) => (
+          <FieldComp
+            key={inp.layoutId}
+            layoutId={inp.layoutId}
+            placeholder={inp.placeholder}
+            index={i}
+          />
+        ))}
+
+        <div className="flex gap-4 absolute bottom-[10rem]">
+          <motion.button
+            whileTap={{ scale: 0.94 }}
+            onClick={() => addInps("Your Name...")}
+            className="px-4 py-2 border border-zinc-800 border-dashed hover:bg-zinc-900/90"
+          >
+            Action 1
+          </motion.button>
+
+          <motion.button
+            whileTap={{ scale: 0.94 }}
+            onClick={() => addInps("email@example.com")}
+            className="px-4 py-2 border border-zinc-800 border-dashed hover:bg-zinc-900/90"
+          >
+            Action 2
+          </motion.button>
+
+          <motion.button
+            whileTap={{ scale: 0.94 }}
+            onClick={() => addInps("Role..")}
+            className="px-4 py-2 border border-zinc-800 border-dashed hover:bg-zinc-900/90"
+          >
+            Action 3
+          </motion.button>
+        </div>
+        {/* <div className="absolute shadow-xl shadow-zinc-100/20 w-full border border-zinc-700 max-w-sm p-4 bg-zinc-900 rounded-lg gap-3 flex flex-col items-start justify-between">
+          <div className="w-[80%] h-5 rounded-full bg-zinc-800/80"></div>
+        </div> */}
 
         {/* The button to add notifications */}
-        <motion.button
+        {/* <motion.button
           whileTap={{ scale: 0.94 }}
           onClick={addNotification}
           className="px-4 py-2 border border-zinc-800 border-dashed hover:bg-zinc-900/90 absolute bottom-2 left-2"
         >
           Add notification +
-        </motion.button>
+        </motion.button> */}
       </div>
     </ShowcaseContainer>
   );
 }
+
+const FieldComp = ({ layoutId, placeholder, index }: FieldCompProps) => (
+  <motion.div
+    layoutId={layoutId}
+    initial={{
+      y: 30 + (index + 1) * 10,
+      z: 60,
+      opacity: 0,
+      filter: "blur(6px)",
+    }}
+    animate={{
+      y: (index + 1) * 10,
+      z: 0,
+      opacity: 1,
+      filter: "blur(0px)",
+    }}
+    transition={{
+      duration: 0.3,
+      ease: "easeOut",
+    }}
+    // style={{
+    //   transform: "translateY(1rem) translateZ(3rem}",
+    // }}
+    className="absolute shadow-lg shadow-zinc-100/20 w-full border border-zinc-700 max-w-sm p-4 bg-zinc-900 rounded-lg gap-3 flex flex-col items-start justify-between"
+  >
+    <input
+      type="text"
+      placeholder={placeholder}
+      className="focus:ring-0 appearance-none outline-none"
+    />
+    {/* <div className="w-[80%] h-5 rounded-full bg-zinc-800/80"></div> */}
+  </motion.div>
+);
 
 const Notification = ({
   children,
@@ -77,8 +159,8 @@ const Notification = ({
   return (
     <motion.li
       layout // This animates layout changes (e.g., when an item is removed)
-      initial={{ opacity: 0, y: 50, z: 40, scale: 0.7, filter: "blur(4px)" }}
-      animate={{ opacity: 1, y: 0, z: 10, scale: 1, filter: "blur(0px)" }}
+      initial={{ opacity: 0, z: 40, scale: 0.7, filter: "blur(4px)" }}
+      animate={{ opacity: 1, z: 10, scale: 1, filter: "blur(0px)" }}
       exit={{
         opacity: 0,
         y: 60,
@@ -94,7 +176,7 @@ const Notification = ({
         zIndex: 2 * zId,
         translateY: 10 * zId,
       }}
-      className="absolute shadow-2xl w-full max-w-sm p-4 bg-zinc-900 rounded-lg gap-3 flex flex-col items-start justify-between"
+      className="absolute shadow-xl shadow-blue-200/40 w-full border border-zinc-500 max-w-sm p-4 bg-zinc-900 rounded-lg gap-3 flex flex-col items-start justify-between"
     >
       <div className="w-[80%] h-5 rounded-full bg-zinc-800/80"></div>
       <p className="text-xs text-zinc-600 ">{children}</p>
