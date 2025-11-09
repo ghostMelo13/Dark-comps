@@ -292,6 +292,14 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-11-05",
     load: () => import("../animated/dark36/index"),
   },
+  {
+    slug: "dark37",
+    title: "Draggable cards interaction",
+    day: 37,
+    tags: ["motion", "background"],
+    createdAt: "2025-11-08",
+    load: () => import("../animated/dark37/index"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(

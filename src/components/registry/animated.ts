@@ -300,6 +300,14 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-11-08",
     load: () => import("../animated/dark37/index"),
   },
+  {
+    slug: "dark38",
+    title: "Multi-follow cursor",
+    day: 38,
+    tags: ["motion", "background"],
+    createdAt: "2025-11-09",
+    load: () => import("../animated/dark38/index"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(
