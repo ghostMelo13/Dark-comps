@@ -2,70 +2,45 @@
 
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
-import { motion, transform } from "motion/react";
-import { useMemo, useState } from "react";
+import { AnimatePresence, motion, transform } from "motion/react";
+import { useMemo, useRef, useState } from "react";
 import { Drawer } from "vaul";
 import useMeasure from "react-use-measure";
+import { DefaultView, Key, Phrase, RemoveWallet } from "./components";
+import { CloseIcon } from "./icons";
+
+type ViewState = "default" | "phrase" | "key" | "remove";
 
 export default function WavvyText() {
   const text = " Waaaavvy";
   const [isOpen, setIsOpen] = useState(false);
-  const [view, setView] = useState("default");
+  const [view, setView] = useState<ViewState>("default");
   const [elemRef, bounds] = useMeasure();
+  // const previousHeightRef = useRef();
 
   const content = useMemo(() => {
     switch (view) {
       case "default":
-        return (
-          <div>
-            <p>This is the default case</p>
-            <div className="mt-6 flex flex-col items-start gap-2">
-              <button onClick={() => setView("key")}>Key</button>
-              <button onClick={() => setView("phrase")}>Phrase</button>
-              <button onClick={() => setView("remove")}>Remove</button>
-            </div>
-          </div>
-        );
+        return <DefaultView setView={setView} />;
       case "remove":
-        return (
-          <div>
-            <p>
-              You haven’t backed up your wallet yet. If you remove it, you could lose
-              access forever. We suggest tapping and backing up your wallet first with a
-              valid recovery method.
-            </p>
-            <button onClick={() => setView("default")}>Go back</button>
-          </div>
-        );
-
+        return <RemoveWallet setView={setView} />;
       case "phrase":
-        return (
-          <div>
-            <p>
-              Keep your Secret Phrase safe. Don’t share it with anyone else. If you lose
-              it, we can’t recover it.
-            </p>
-            <button onClick={() => setView("default")}>Go back</button>
-          </div>
-        );
+        return <Phrase setView={setView} />;
       case "key":
-        return (
-          <div>
-            <p>
-              Your Private Key is the key used to back up your wallet. Keep it secret and
-              secure at all times.
-            </p>
-            <button onClick={() => setView("default")}>Go back</button>
-          </div>
-        );
+        return <Key setView={setView} />;
     }
   }, [view]);
 
+  // const opacityDuration = useMemo(() => {
+
+  // }, [bounds.height])
+
   return (
-    <div className="relative w-full h-full min-h-screen flex justify-center items-center overflow-hidden bg-zinc-200">
+    <div className="relative w-full h-full min-h-screen flex justify-center items-center overflow-hidden bg-zinc-50">
       <button
-        className="h-[44px] fixed top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 px-6 rounded-full bg-white py-2 font-medium text-black border border-gray-200 transition-colors hover:bg-[#F9F9F8] focus-visible:shadow-focus-ring-button md:font-medium"
+        className="fixed font-OpenRunde-medium top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 h-[44px] rounded-full border border-gray-200 bg-white px-4 py-2 font-medium text-black transition-colors hover:bg-[#F9F9F8] focus-visible:shadow-focus-ring-button md:font-medium"
         onClick={() => setIsOpen(true)}
+      // style={{ fontFamily: "Open Runde" }}
       >
         Try it out
       </button>
@@ -79,10 +54,38 @@ export default function WavvyText() {
             asChild
             className="fixed inset-x-4 bottom-4 z-10 mx-auto h-64 max-w-[361px] overflow-hidden rounded-[36px] bg-[#FEFFFE] outline-none md:mx-auto md:w-full"
           >
-            <motion.div animate={{ height: bounds.height }}>
-              <Drawer.Title></Drawer.Title>
-              <div className="p-6" ref={elemRef}>
-                {content}
+            <motion.div
+              animate={{
+                height: bounds.height,
+                transition: {
+                  duration: 0.27,
+                  ease: [0.25, 1, 0.5, 1],
+                }
+              }}
+            >
+              <Drawer.Close asChild>
+                <button
+                  data-vaul-no-drag=""
+                  className="absolute right-8 top-7 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F8F9] text-[#949595] transition-transform focus:scale-95 focus-visible:shadow-focus-ring-button active:scale-75"
+                >
+                  <CloseIcon />
+                </button>
+              </Drawer.Close>
+              <div ref={elemRef} className="px-6 pb-6 pt-2.5 antialiased">
+                <AnimatePresence initial={false} mode="popLayout" custom={view}>
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    key={view}
+                    transition={{
+                      duration: 0.27,
+                      ease: [0.26, 0.08, 0.25, 1],
+                    }}
+                  >
+                    {content}
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </motion.div>
           </Drawer.Content>

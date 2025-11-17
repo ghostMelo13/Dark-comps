@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import localFont from 'next/font/local';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -10,6 +11,27 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const openRundeRegular = localFont({
+  src: "./fonts/OpenRunde-Regular.woff",
+  variable: "--font-or-regular",
+  weight: "100 900",
+});
+const openRundeMedium = localFont({
+  src: "./fonts/OpenRunde-Medium.woff",
+  variable: "--font-or-medium",
+  weight: "100 900",
+});
+const openRundeSemiBold = localFont({
+  src: "./fonts/OpenRunde-Semibold.woff",
+  variable: "--font-or-semibold",
+  weight: "100 900",
+});
+const openRundeBold = localFont({
+  src: "./fonts/OpenRunde-Bold.woff",
+  variable: "--font-or-bold",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${openRundeRegular.variable} ${openRundeMedium.variable} ${openRundeSemiBold.variable} ${openRundeBold.variable}`}>
       <body className={`antialiased`}>
         {children}
       </body>

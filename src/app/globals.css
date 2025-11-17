@@ -161,6 +161,22 @@ pre>span.languageLabel {
   font-family: var(--font-mono);
 }
 
+.font-OpenRunde-regular {
+  font-family: var(--font-or-regular);
+}
+
+.font-OpenRunde-medium {
+  font-family: var(--font-or-medium);
+}
+
+.font-OpenRunde-semibold {
+  font-family: var(--font-or-semibold);
+}
+
+.font-OpenRunde-bold {
+  font-family: var(--font-or-bold);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
   /* Chrome/Safari */
