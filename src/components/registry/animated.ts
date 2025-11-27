@@ -308,6 +308,14 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-11-09",
     load: () => import("../animated/dark38/index"),
   },
+  {
+    slug: "dark39",
+    title: "roatating-gradient button",
+    day: 39,
+    tags: ["motion", "background"],
+    createdAt: "2025-11-27",
+    load: () => import("../animated/dark39/index"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(
