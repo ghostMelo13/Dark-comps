@@ -2,18 +2,8 @@
 import ShowcaseContainer from "@/components/comp-showcase-container";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
-import { filter } from "motion/react-client";
 import { useMemo, useState } from "react";
 
-// const variants = {
-//   initial: (direction: any) => {
-//     return { x: `${110 * direction}%`, opacity: 0, filter: "blur(4px)" };
-//   },
-//   active: { x: "0%", opacity: 1, filter: "blur(0px)" },
-//   exit: (direction: any) => {
-//     return { x: `${-110 * direction}%`, opacity: 0, filter: "blur(4px)" };
-//   },
-// };
 type AccordionItem = { label: string; data: string };
 
 export default function Dark22() {
