@@ -45,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${openRundeRegular.variable} ${openRundeMedium.variable} ${openRundeSemiBold.variable} ${openRundeBold.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${openRundeRegular.variable} ${openRundeMedium.variable} ${openRundeSemiBold.variable} ${openRundeBold.variable}`}>
       <body className={`antialiased`}>
         {children}
       </body>
