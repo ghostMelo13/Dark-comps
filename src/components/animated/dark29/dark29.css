@@ -1,4 +1,4 @@
-.innver-container::after {
+.inner-container::after {
   z-index: 1;
   pointer-events: none;
   background-position-x: var(--xOff);
