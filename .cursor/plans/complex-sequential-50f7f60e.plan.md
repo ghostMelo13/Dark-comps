@@ -1,4 +1,21 @@
-<!-- 50f7f60e-15d7-411e-9d52-b941e5ed46b4 2c4dd1e1-b7fd-42af-ac7d-4b6ed304130c -->
+---
+name: Complex Sequential 3D Text Animation
+overview: ""
+todos:
+  - id: 9096e336-c4a2-491e-8482-2a0879f0fdee
+    content: Import useAnimate and useEffect, create scope ref, set up component structure with ref containers
+    status: pending
+  - id: c536b74a-c99e-4cb4-a168-914623449eef
+    content: Build the complete animation sequence function with all 3 phases, pauses, and infinite loop
+    status: pending
+  - id: 5ee643e3-ec47-48ae-9b2b-4b33525df239
+    content: Uncomment and structure both text layers (zinc and amber) with proper refs and classes for animation targeting
+    status: pending
+  - id: ff98079a-e074-481e-9f35-38e9e32dc7a0
+    content: Test the animation loop, adjust timing/easing, and remove unused imports
+    status: pending
+---
+
 # Complex Sequential 3D Text Animation
 
 ## Implementation Approach
@@ -55,10 +72,3 @@ const sequence = [
 - Remove unused `cn` import
 - Uncomment and integrate the amber-colored text layer
 - Ensure `transform-style: preserve-3d` is maintained on all elements
-
-### To-dos
-
-- [ ] Import useAnimate and useEffect, create scope ref, set up component structure with ref containers
-- [ ] Build the complete animation sequence function with all 3 phases, pauses, and infinite loop
-- [ ] Uncomment and structure both text layers (zinc and amber) with proper refs and classes for animation targeting
-- [ ] Test the animation loop, adjust timing/easing, and remove unused imports
