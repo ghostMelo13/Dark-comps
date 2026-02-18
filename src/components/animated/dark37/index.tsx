@@ -1,4 +1,3 @@
-// --- Tubelight accordion ---
 "use client";
 import { cn } from "@/lib/utils";
 import {
@@ -8,7 +7,8 @@ import {
   useMotionValue,
   useAnimate,
 } from "motion/react";
-import { useMemo, useState } from "react";
+import Image from "next/image";
+import { useState } from "react";
 
 const randomRotation = () => Math.floor(Math.random() * 21) - 10;
 
@@ -65,11 +65,6 @@ export default function Labs() {
   const [cards, setCards] = useState(cardData);
   const controls = useAnimationControls();
   const [scope, animate] = useAnimate();
-  // const [scope, animate] = useAnimate();
-  // const tubelightControls = useAnimation();
-  // const tubelightGlowControls = useAnimation();
-  // const text = useAnimation();
-  // const x = useMotionValue(0);
 
   const handleDragEnd = (index: number) => async (event: any, info: any) => {
     console.log("event", event);
@@ -81,21 +76,7 @@ export default function Labs() {
       const swipedCard = cards[cards.length - 1];
       const direction = info.offset.x > 0 ? 300 : -300;
 
-      // 1. Pop the stack forward
-      // await animate(scope.current, { scale: 1.05 }, {
-      //   type: "spring",
-      //   stiffness: 300,
-      //   damping: 20
-      // });
-
-      // 2. Animate the swiped card off screen
-      // await animate(
-      //   `[data-card-id="${swipedCard.id}"]`,
-      //   { x: direction, z: 0 },
-      //   { duration: 0.3 }
-      // );
-
-      // 3. Animate the card to its new position at the back
+      
       await animate(
         `[data-card-id="${swipedCard.id}"]`,
         {
@@ -133,16 +114,7 @@ export default function Labs() {
         return [topCard, ...newCards];
       });
 
-      // 5. Reset stack pop
-      // await animate(
-      //   scope.current,
-      //   { scale: 1 },
-      //   {
-      //     type: "spring",
-      //     stiffness: 300,
-      //     damping: 20,
-      //   }
-      // );
+
     } else {
       // --- Not swiped far enough: Snap back to center ---
       const topCard = cards[cards.length - 1];
@@ -220,13 +192,15 @@ export default function Labs() {
                   })}
                 >
                   {card.orient === "landscape" ? (
-                    <img
+                    <Image
+                      fill={true}
                       src={card.image}
                       alt={`Card ${card.id} landscape`}
                       className="h-full w-full object-cover rounded-lg pointer-events-none"
                     />
                   ) : (
-                    <img
+                    <Image
+                      fill={true}
                       src={card.image}
                       alt={`Card ${card.id} portrait`}
                       className="h-full w-full object-cover rounded-lg pointer-events-none"
