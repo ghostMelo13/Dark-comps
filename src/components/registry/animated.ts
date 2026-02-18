@@ -296,7 +296,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     slug: "dark37",
     title: "Draggable cards interaction",
     day: 37,
-    tags: ["motion", "background"],
+    tags: ["added"],
     createdAt: "2025-11-08",
     load: () => import("../animated/dark37/index"),
   },
