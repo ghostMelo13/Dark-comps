@@ -5,9 +5,7 @@ import React from "react"
 import { useRef, useCallback } from "react"
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react"
 import type { MotionValue } from "motion/react"
-import { Card } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Lock, Mail, Info } from "lucide-react"
+
 
 interface FilingProps {
   x: number
@@ -72,7 +70,7 @@ export default function MagneticFilingsCard() {
 
   return (
     <div className="bg-transparent p-8 flex items-center justify-center">
-      <Card className="w-fit p-0 bg-black border border-dashed rounded-[0px] border-zinc-800">
+      <div className="w-fit p-0 bg-black border border-dashed rounded-[0px] border-zinc-800">
         {/* <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-medium text-foreground">Magnetic filings</h2>
           <div className="flex items-center gap-2">
@@ -103,7 +101,7 @@ export default function MagneticFilingsCard() {
           <div className="absolute -top-[1px] -right-[1px] w-[10px] h-[10px] border-t border-r border-zinc-500 z-10" />
           <div className="absolute -bottom-[1px] -right-[1px] w-[10px] h-[10px] border-b border-r border-zinc-500 z-10" />
           <div className="absolute -bottom-[1px] -left-[1px] w-[10px] h-[10px] border-b border-l border-zinc-500 z-10" />
-          <div className="border-none h-[8rem] bg-black w-full absolute bottom-0 text-white">
+          <div className="border-none h-[8rem] bg-zinc-800/20 backdrop-blur-[4px] w-full absolute bottom-0 text-white">
             <div className="mt-2 ml-3 text-lg font-medium text-zinc-400">Developers</div>
             <div className="mt-3 ml-3 text-sm font-normal text-zinc-100">
               Debugging logic is easy—debugging vibes is harder
@@ -111,7 +109,7 @@ export default function MagneticFilingsCard() {
           </div>
         </div>
 
-      </Card>
+      </div>
     </div>
   )
 }

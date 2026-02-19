@@ -30,7 +30,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     slug: "dark4",
     title: "Magnetic Fillings Card",
     day: 4,
-    tags: ["motion", "background"],
+    tags: ["added"],
     createdAt: "2025-10-04",
     load: () => import("../animated/dark4/index"),
   },
