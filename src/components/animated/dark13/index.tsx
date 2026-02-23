@@ -10,7 +10,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { useRef } from "react";
+import { useRef, type PointerEvent } from "react";
 
 export default function LampCard() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -38,7 +38,7 @@ export default function LampCard() {
     [-25, 25]
   );
 
-  function pointerMove(e: any) {
+  function pointerMove(e: PointerEvent<HTMLDivElement>) {
     // setXOff(e.clientX);
     const bounds = containerRef?.current?.getBoundingClientRect();
     // console.log("e", e.clientX, e.clientY);
