@@ -316,6 +316,14 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-11-27",
     load: () => import("../animated/dark39/index"),
   },
+  {
+    slug: "dark40",
+    title: "Safe Triangle",
+    day: 40,
+    tags: ["motion", "background"],
+    createdAt: "2026-02-24",
+    load: () => import("../animated/dark40/index"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(
