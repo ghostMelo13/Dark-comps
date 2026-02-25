@@ -1,6 +1,5 @@
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
-import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
@@ -14,6 +13,7 @@ export default function Dark36() {
           className="px-5 py-2 text-zinc-950 bg-zinc-100 hover:bg-zinc-100/95 font-semibold border border-zinc-400/70 rounded-xl flex items-center justify-center w-[9rem] cursor-pointer select-none"
           onMouseEnter={() => setText("Go Start Now")}
           onMouseLeave={() => setText("Get Started")}
+          whileTap={{ scale: 0.96 }}
         >
           <Morph>{text}</Morph>
         </motion.button>
