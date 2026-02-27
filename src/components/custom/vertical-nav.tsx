@@ -2,7 +2,14 @@
 
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { motion, useAnimate, useAnimation } from "motion/react";
 
 type MenuItem = { id: string; label: string };
@@ -26,13 +33,10 @@ export default function NavMenu() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [scope, animate] = useAnimate();
 
-  const registerItem = useCallback(
-    (index: number, element: HTMLDivElement | null) => {
-      // controlsRef.current[index] = controls;
-      itemRefs.current[index] = element;
-    },
-    []
-  );
+  const registerItem = useCallback((index: number, element: HTMLDivElement | null) => {
+    // controlsRef.current[index] = controls;
+    itemRefs.current[index] = element;
+  }, []);
 
   const measure = useCallback(() => {
     const heights = itemRefs.current.map((el) => el?.offsetHeight ?? 0);
@@ -57,10 +61,6 @@ export default function NavMenu() {
   };
 
   const handleClick = async (clickedIndex: number) => {
-    // 3 animation types with individual controls
-    // 1) Above items: move up slightly and fade out
-    // 2) Selected item: move to container top, stay visible
-    // 3) Below items: move down slightly and fade out
     setActiveIndex(clickedIndex);
 
     const spring = { type: "spring", stiffness: 520, damping: 36, mass: 0.7 } as const;
@@ -69,18 +69,6 @@ export default function NavMenu() {
     const toTopY = -getCumulativeHeightAbove(clickedIndex);
 
     await Promise.all(
-      // controlsRef.current.map((controls, index) => {
-      //   if (index < clickedIndex) {
-      //     // Above
-      //     return controls.start({ y: -20, opacity: 0, transition: spring });
-      //   } else if (index === clickedIndex) {
-      //     // Selected
-      //     return controls.start({ y: toTopY, opacity: 1, transition: spring });
-      //   } else {
-      //     // Below
-      //     return controls.start({ y: 20, opacity: 0, transition: spring });
-      //   }
-      // })
       itemRefs.current.map((el, index) => {
         if (!el) return;
         if (index < clickedIndex) return animate(el, { y: -20, opacity: 0 }, spring);
@@ -115,7 +103,14 @@ export default function NavMenu() {
   );
 }
 
-function NavRow({ index, label, isActive, register, onClick, onBack }: {
+function NavRow({
+  index,
+  label,
+  isActive,
+  register,
+  onClick,
+  onBack,
+}: {
   index: number;
   label: string;
   isActive: boolean;
@@ -148,14 +143,38 @@ function NavRow({ index, label, isActive, register, onClick, onBack }: {
         </div>
       )}
 
-      <div className="hover:text-zinc-200/80 text-zinc-100 cursor-pointer" onClick={onClick}>{label}</div>
+      <div
+        className="hover:text-zinc-200/80 text-zinc-100 cursor-pointer"
+        onClick={onClick}
+      >
+        {label}
+      </div>
     </motion.div>
   );
 }
 
 const ReturnIcon = ({ className }: { className: string }) => (
-  <svg className={className} width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M4.5 1L1 4L4.5 7.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M1 4H12.497C15.9385 4 18.861 6.81 18.995 10.25C19.137 13.885 16.1335 17 12.497 17H10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  <svg
+    className={className}
+    width="20"
+    height="18"
+    viewBox="0 0 20 18"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M4.5 1L1 4L4.5 7.5"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M1 4H12.497C15.9385 4 18.861 6.81 18.995 10.25C19.137 13.885 16.1335 17 12.497 17H10"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
-)
+);
