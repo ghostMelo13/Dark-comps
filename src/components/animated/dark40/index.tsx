@@ -3,10 +3,10 @@ import ShowcaseContainer from "@/components/comp-showcase-container";
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 
-export default function Dark40() {
+export default function SafeTriangle() {
   return (
     <ShowcaseContainer>
-      <div>Hover cone</div>
+      <div>Hover cone - Safety triangles while hover over sub menus.</div>
     </ShowcaseContainer>
   );
 }
