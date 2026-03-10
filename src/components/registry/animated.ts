@@ -328,8 +328,8 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     slug: "dark41",
     title: "Claude Logo",
     day: 41,
-    tags: ["motion", "background"],
-    createdAt: "2026-03-09",
+    tags: ["SVG lines"],
+    createdAt: "2026-03-10",
     load: () => import("../animated/dark41/index"),
   },
 ];
