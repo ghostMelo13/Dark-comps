@@ -2,7 +2,7 @@
 import ShowcaseContainer from "@/components/comp-showcase-container";
 import { cn } from "@/lib/utils";
 import { motion, useAnimate } from "motion/react";
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 
 // Line lengths (x2 - x1) for stroke-dasharray
 const LINE_DATA = [
@@ -117,28 +117,48 @@ const LINE_DATA = [
   },
 ];
 
-export default function Dark41() {
+type Dark41Props = {
+  repeat?: boolean;
+};
+
+export default function Dark41({ repeat = true }: Dark41Props) {
   const [scope, animate] = useAnimate();
+  const isRunningRef = useRef(false);
 
   const runLoadingAnimation = useCallback(async () => {
-    const duration = 0.12;
+    const loadAnimation = async () => {
+      const duration = 0.08;
+      const staggerDelay = 0.05; // Next line starts 40ms after previous
+      const promises = LINE_DATA.map((_, i) => {
+        const len = LINE_DATA[i].len;
+        const delay = i * staggerDelay;
+        return animate(
+          `[data-animate="ray"][data-index="${i}"]`,
+          { strokeDashoffset: -len + 14 },
+          { ease: "easeOut", duration, delay }
+        ).then(() =>
+          animate(
+            `[data-animate="ray"][data-index="${i}"]`,
+            { strokeDashoffset: 0 },
+            { ease: "easeOut", duration }
+          )
+        );
+      });
+      await Promise.all(promises);
+    };
 
-    for (let i = 0; i < LINE_DATA.length; i++) {
-      const len = LINE_DATA[i].len;
-      await animate(
-        `[data-animate="ray"][data-index="${i}"]`,
-        { strokeDashoffset: -len },
-        { duration }
-      );
-      await animate(
-        `[data-animate="ray"][data-index="${i}"]`,
-        { strokeDashoffset: 0 },
-        { duration }
-      );
+    if (repeat) {
+      while (isRunningRef.current) {
+        await loadAnimation();
+      }
+    } else {
+      await loadAnimation();
+      isRunningRef.current = false;
     }
-  }, [animate]);
+  }, [animate, repeat]);
 
   const resetToIdle = useCallback(async () => {
+    isRunningRef.current = false;
     await animate(`[data-animate="ray"]`, { strokeDashoffset: 0 }, { duration: 0.2 });
   }, [animate]);
 
