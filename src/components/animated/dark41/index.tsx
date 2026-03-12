@@ -125,22 +125,26 @@ export default function Dark41({ repeat = true }: Dark41Props) {
   const [scope, animate] = useAnimate();
   const isRunningRef = useRef(false);
 
+  // 0.08 -> 0.067
   const runLoadingAnimation = useCallback(async () => {
+    isRunningRef.current = true;
     const loadAnimation = async () => {
-      const duration = 0.08;
-      const staggerDelay = 0.05; // Next line starts 40ms after previous
+      const duration = 0.09;
+      const staggerDelay = 0.04; // Next line starts 40ms after previous
       const promises = LINE_DATA.map((_, i) => {
         const len = LINE_DATA[i].len;
-        const delay = i * staggerDelay;
+        const delay = i * staggerDelay + 0.02;
+        const exitDelay =
+          i * staggerDelay - (i < LINE_DATA.length / 2 ? 0.02 : 0.1 + i * 0.01);
         return animate(
           `[data-animate="ray"][data-index="${i}"]`,
-          { strokeDashoffset: -len + 14 },
+          { strokeDashoffset: -len + 14, filter: "blur(3px)" },
           { ease: "easeOut", duration, delay }
         ).then(() =>
           animate(
             `[data-animate="ray"][data-index="${i}"]`,
-            { strokeDashoffset: 0 },
-            { ease: "easeOut", duration }
+            { strokeDashoffset: 0, filter: "blur(0px)" },
+            { ease: "easeOut", duration, delay: exitDelay }
           )
         );
       });
@@ -159,17 +163,21 @@ export default function Dark41({ repeat = true }: Dark41Props) {
 
   const resetToIdle = useCallback(async () => {
     isRunningRef.current = false;
-    await animate(`[data-animate="ray"]`, { strokeDashoffset: 0 }, { duration: 0.2 });
+    await animate(
+      `[data-animate="ray"]`,
+      { strokeDashoffset: 0, filter: "blur(0px)" },
+      { duration: 0.2 }
+    );
   }, [animate]);
 
   return (
     <ShowcaseContainer>
       <div
         className={cn(
-          "w-full min-h-[240px] flex flex-col items-center justify-center gap-6 bg-zinc-950 text-zinc-200"
+          "w-full h-full flex flex-col items-center justify-center gap-6 text-zinc-200"
         )}
       >
-        <motion.div className="px-4 py-2 rounded-md bg-zinc-800/60 border border-zinc-700/60">
+        <motion.div className="px-4 py-2 rounded-md ">
           <svg
             width="100"
             height="102"
@@ -202,14 +210,14 @@ export default function Dark41({ repeat = true }: Dark41Props) {
           <button
             type="button"
             onClick={resetToIdle}
-            className="px-3 py-1.5 text-sm rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-600"
+            className="px-4 py-1.5 text-sm bg-zinc-900 hover:bg-zinc-800 rounded-full"
           >
             Idle
           </button>
           <button
             type="button"
             onClick={runLoadingAnimation}
-            className="px-3 py-1.5 text-sm rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-600"
+            className="px-4 py-1.5 text-sm bg-zinc-900 hover:bg-zinc-800 rounded-full"
           >
             Loading
           </button>
