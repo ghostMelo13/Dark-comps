@@ -1,8 +1,17 @@
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
 import { cn } from "@/lib/utils";
-import { motion, useAnimate } from "motion/react";
+import {
+  motion,
+  animate,
+  useMotionValue,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { useCallback, useRef } from "react";
+
+const LINE_COUNT = 12;
+const CYCLE_DURATION = 1.2;
 
 // Line lengths (x2 - x1) for stroke-dasharray
 const LINE_DATA = [
@@ -117,58 +126,84 @@ const LINE_DATA = [
   },
 ];
 
+type LineData = (typeof LINE_DATA)[number];
+
+type AnimatedLineProps = {
+  line: LineData;
+  index: number;
+  phase: MotionValue<number>;
+  mode: MotionValue<number>;
+};
+
+function AnimatedLine({ line, index, phase, mode }: AnimatedLineProps) {
+  const strokeDashoffset = useTransform([phase, mode], (values: number[]) => {
+    const [p, m] = values;
+    if (m === 0) return 0;
+    const linePhase = (p + index / LINE_COUNT) % 1;
+    const t = 1 - Math.abs(linePhase * 2 - 1);
+    return (-line.len + 14) * t;
+  });
+
+  const filter = useTransform([phase, mode], (values: number[]) => {
+    const [p, m] = values;
+    if (m === 0) return "none";
+    const linePhase = (p + index / LINE_COUNT) % 1;
+    const t = 1 - Math.abs(linePhase * 2 - 1);
+    return `blur(${t * 3}px)`;
+  });
+
+  return (
+    <motion.line
+      data-animate="ray"
+      data-index={index}
+      x1={line.x1}
+      y1={line.y1}
+      x2={line.x2}
+      y2={line.y2}
+      transform={line.transform}
+      stroke="#B55D3D"
+      strokeWidth={line.strokeWidth}
+      strokeLinecap="round"
+      strokeDasharray={`${line.len} ${line.len}`}
+      style={{ strokeDashoffset }}
+    />
+  );
+}
+
 type Dark41Props = {
   repeat?: boolean;
 };
 
 export default function Dark41({ repeat = true }: Dark41Props) {
-  const [scope, animate] = useAnimate();
-  const isRunningRef = useRef(false);
+  const phase = useMotionValue(0);
+  const mode = useMotionValue(0);
+  const controlsRef = useRef<ReturnType<typeof animate> | null>(null);
 
-  // 0.08 -> 0.067
-  const runLoadingAnimation = useCallback(async () => {
-    isRunningRef.current = true;
-    const loadAnimation = async () => {
-      const duration = 0.09;
-      const staggerDelay = 0.04; // Next line starts 40ms after previous
-      const promises = LINE_DATA.map((_, i) => {
-        const len = LINE_DATA[i].len;
-        const delay = i * staggerDelay + 0.02;
-        const exitDelay =
-          i * staggerDelay - (i < LINE_DATA.length / 2 ? 0.02 : 0.1 + i * 0.01);
-        return animate(
-          `[data-animate="ray"][data-index="${i}"]`,
-          { strokeDashoffset: -len + 14, filter: "blur(3px)" },
-          { ease: "easeOut", duration, delay }
-        ).then(() =>
-          animate(
-            `[data-animate="ray"][data-index="${i}"]`,
-            { strokeDashoffset: 0, filter: "blur(0px)" },
-            { ease: "easeOut", duration, delay: exitDelay }
-          )
-        );
-      });
-      await Promise.all(promises);
-    };
+  const runLoadingAnimation = useCallback(() => {
+    mode.set(1);
+    phase.set(0);
 
-    if (repeat) {
-      while (isRunningRef.current) {
-        await loadAnimation();
-      }
-    } else {
-      await loadAnimation();
-      isRunningRef.current = false;
-    }
-  }, [animate, repeat]);
+    controlsRef.current = animate(phase, 1, {
+      duration: CYCLE_DURATION,
+      repeat: repeat ? Infinity : 0,
+      ease: "linear",
+      ...(repeat
+        ? {}
+        : {
+            onComplete: () => {
+              mode.set(0);
+              phase.set(0);
+            },
+          }),
+    });
+  }, [repeat, phase, mode]);
 
-  const resetToIdle = useCallback(async () => {
-    isRunningRef.current = false;
-    await animate(
-      `[data-animate="ray"]`,
-      { strokeDashoffset: 0, filter: "blur(0px)" },
-      { duration: 0.2 }
-    );
-  }, [animate]);
+  const resetToIdle = useCallback(() => {
+    controlsRef.current?.stop?.();
+    controlsRef.current = null;
+    mode.set(0);
+    phase.set(0);
+  }, [phase, mode]);
 
   return (
     <ShowcaseContainer>
@@ -185,25 +220,11 @@ export default function Dark41({ repeat = true }: Dark41Props) {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <motion.g ref={scope}>
+            <g>
               {LINE_DATA.map((line, i) => (
-                <motion.line
-                  key={i}
-                  data-animate="ray"
-                  data-index={i}
-                  x1={line.x1}
-                  y1={line.y1}
-                  x2={line.x2}
-                  y2={line.y2}
-                  transform={line.transform}
-                  stroke="#B55D3D"
-                  strokeWidth={line.strokeWidth}
-                  strokeLinecap="round"
-                  strokeDasharray={`${line.len} ${line.len}`}
-                  strokeDashoffset={0}
-                />
+                <AnimatedLine key={i} line={line} index={i} phase={phase} mode={mode} />
               ))}
-            </motion.g>
+            </g>
           </svg>
         </motion.div>
         <div className="flex gap-2">
