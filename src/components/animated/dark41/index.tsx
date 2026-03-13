@@ -155,7 +155,6 @@ function AnimatedLine({ line, index, phase, mode }: AnimatedLineProps) {
     const linePhase = (p + index / LINE_COUNT) % 1;
     const t = 1 - Math.abs(linePhase * 2 - 1);
 
-    // Fade blur out as mode -> 0
     return `blur(${t * 3 * m}px)`;
   });
 
@@ -197,18 +196,18 @@ export default function Dark41({ repeat = true }: Dark41Props) {
       ...(repeat
         ? {}
         : {
-          onComplete: () => {
-            mode.set(0);
-            phase.set(0);
-          },
-        }),
+            onComplete: () => {
+              mode.set(0);
+              phase.set(0);
+            },
+          }),
     });
   }, [repeat, phase, mode]);
 
   const resetToIdle = useCallback(() => {
     controlsRef.current?.stop?.();
     controlsRef.current = null;
-    // Animate into idle (instead of jump)
+    // Animate into idle (instead of direct jump)
     animate(mode, 0, { duration: 0.45, ease: "linear" });
     animate(phase, 0, { duration: 0.55, ease: "linear" });
   }, [phase, mode]);
