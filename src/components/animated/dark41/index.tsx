@@ -138,18 +138,25 @@ type AnimatedLineProps = {
 function AnimatedLine({ line, index, phase, mode }: AnimatedLineProps) {
   const strokeDashoffset = useTransform([phase, mode], (values: number[]) => {
     const [p, m] = values;
-    if (m === 0) return 0;
+    // Treat mode as 0..1 blend (not a boolean)
+    if (m <= 0.001) return 0;
+
     const linePhase = (p + index / LINE_COUNT) % 1;
     const t = 1 - Math.abs(linePhase * 2 - 1);
-    return (-line.len + 14) * t;
+
+    // Fade the offset out as mode -> 0
+    return (-line.len + 14) * t * m;
   });
 
   const filter = useTransform([phase, mode], (values: number[]) => {
     const [p, m] = values;
-    if (m === 0) return "none";
+    if (m <= 0.001) return "none";
+
     const linePhase = (p + index / LINE_COUNT) % 1;
     const t = 1 - Math.abs(linePhase * 2 - 1);
-    return `blur(${t * 3}px)`;
+
+    // Fade blur out as mode -> 0
+    return `blur(${t * 3 * m}px)`;
   });
 
   return (
@@ -165,7 +172,7 @@ function AnimatedLine({ line, index, phase, mode }: AnimatedLineProps) {
       strokeWidth={line.strokeWidth}
       strokeLinecap="round"
       strokeDasharray={`${line.len} ${line.len}`}
-      style={{ strokeDashoffset }}
+      style={{ strokeDashoffset, filter }}
     />
   );
 }
@@ -190,19 +197,20 @@ export default function Dark41({ repeat = true }: Dark41Props) {
       ...(repeat
         ? {}
         : {
-            onComplete: () => {
-              mode.set(0);
-              phase.set(0);
-            },
-          }),
+          onComplete: () => {
+            mode.set(0);
+            phase.set(0);
+          },
+        }),
     });
   }, [repeat, phase, mode]);
 
   const resetToIdle = useCallback(() => {
     controlsRef.current?.stop?.();
     controlsRef.current = null;
-    mode.set(0);
-    phase.set(0);
+    // Animate into idle (instead of jump)
+    animate(mode, 0, { duration: 0.45, ease: "linear" });
+    animate(phase, 0, { duration: 0.55, ease: "linear" });
   }, [phase, mode]);
 
   return (
@@ -214,6 +222,7 @@ export default function Dark41({ repeat = true }: Dark41Props) {
       >
         <motion.div className="px-4 py-2 rounded-md ">
           <svg
+            className="size-10"
             width="100"
             height="102"
             viewBox="0 0 100 102"
@@ -231,14 +240,14 @@ export default function Dark41({ repeat = true }: Dark41Props) {
           <button
             type="button"
             onClick={resetToIdle}
-            className="px-4 py-1.5 text-sm bg-zinc-900 hover:bg-zinc-800 rounded-full"
+            className="px-4 py-1.5 text-sm bg-zinc-900 hover:bg-zinc-800 rounded-full cursor-pointer select-none"
           >
             Idle
           </button>
           <button
             type="button"
             onClick={runLoadingAnimation}
-            className="px-4 py-1.5 text-sm bg-zinc-900 hover:bg-zinc-800 rounded-full"
+            className="px-4 py-1.5 text-sm bg-zinc-900 hover:bg-zinc-800 rounded-full cursor-pointer select-none"
           >
             Loading
           </button>
