@@ -332,6 +332,14 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2026-03-10",
     load: () => import("../animated/dark41/index"),
   },
+  {
+    slug: "dark42",
+    title: "Wavy Text",
+    day: 42,
+    tags: ["text"],
+    createdAt: "2026-03-16",
+    load: () => import("../animated/dark42/index"),
+  },
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(

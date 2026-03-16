@@ -8,7 +8,7 @@ export type AnimatedComponentMeta = {
   createdAt?: string;
   description?: string;
   preview?: string;
-  load: () => Promise<{ default: ComponentType<unknown> }>; // Lazy import component
-  loadDemo?: () => Promise<{ default: ComponentType<unknown> }>;
-}
+  load: () => Promise<{ default: ComponentType<Record<string, never>> }>; // Lazy import component
+  loadDemo?: () => Promise<{ default: ComponentType<Record<string, never>> }>;
+};
 

@@ -2,6 +2,7 @@
 import ShowcaseContainer from "@/components/comp-showcase-container";
 import { cn } from "@/lib/utils";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import type { MouseEvent as ReactMouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
 export default function SwipeActions() {
@@ -29,12 +30,12 @@ export default function SwipeActions() {
   // const xDiff = useTransform(springX, [0, 140, 286], [-15, 0, 15]); // Adjust range as needed
   // const yDiff = useTransform(springY, [0, 160, 318], [-15, 0, 15]); // Slightly less rotation for glow
 
-  const handleMouseDown = (e) => {
+  const handleMouseDown = (e: MouseEvent | ReactMouseEvent<HTMLDivElement>) => {
     setIsDragging(true);
     startX.current = e.clientX;
   };
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (e: MouseEvent) => {
     if (!isDragging) return;
     const delta = e.clientX - startX.current;
     const bounds = containerRef?.current?.getBoundingClientRect();

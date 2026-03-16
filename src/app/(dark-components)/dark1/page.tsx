@@ -30,7 +30,6 @@ export default function WavvyText() {
               {char === " " ? "\u00A0" : char}
             </motion.span>
           ))}
-          .
         </div>
       </div>
     </ShowcaseContainer>
