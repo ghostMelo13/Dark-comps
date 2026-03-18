@@ -2,8 +2,8 @@
 
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
-import { AnimatePresence, motion, transform } from "motion/react";
-import { useMemo, useRef, useState } from "react";
+// import { AnimatePresence, motion, transform } from "motion/react";
+// import { useMemo, useRef, useState } from "react";
 
 type ViewState = "default" | "phrase" | "key" | "remove";
 

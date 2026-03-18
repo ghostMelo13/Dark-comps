@@ -1,8 +1,7 @@
 // Wavvy text effect
-
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
-import { motion, transform } from "motion/react";
+import { motion } from "motion/react";
 
 export default function WavvyText() {
   const text = " Waaaavvy";
