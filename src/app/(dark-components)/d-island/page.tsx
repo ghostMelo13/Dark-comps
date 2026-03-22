@@ -22,7 +22,7 @@ export default function DynamicIsland() {
     }
   }, [view]);
   return (
-    <div className="relative w-full h-full min-h-screen flex justify-center items-center overflow-hidden bg-zinc-50">
+    <div className="relative w-full h-full min-h-screen flex flex-col justify-center items-center overflow-hidden bg-zinc-50">
       <div className="flex h-[160px] justify-center">
         <div className="h-fit min-w-[100px] overflow-hidden rounded-full bg-black">
           {content}
