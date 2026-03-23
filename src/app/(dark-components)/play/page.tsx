@@ -6,47 +6,17 @@ export default function Playground() {
       <div className="flex flex-col gap-4">
         <h2 className="text-2xl text-white">Grid Boii</h2>
 
-        <div className="aspect-square size-[40rem] border border-zinc-800">
-          <div className="flex ">
-            {Array.from({ length: 5 }).map((_, idx: number) => (
-              <Box
-                key={`box-${idx}`}
-                className=" flex-1 aspect-square border-r border-b border-zinc-800 [&:last-child]:border-r-0"
-              />
-            ))}
-          </div>
-          <div className="flex ">
-            {Array.from({ length: 5 }).map((_, idx: number) => (
-              <Box
-                key={`box-${idx}`}
-                className=" flex-1 aspect-square border-r border-b border-zinc-800 [&:last-child]:border-r-0"
-              />
-            ))}
-          </div>
-          <div className="flex ">
-            {Array.from({ length: 5 }).map((_, idx: number) => (
-              <Box
-                key={`box-${idx}`}
-                className=" flex-1 aspect-square border-r border-b border-zinc-800 [&:last-child]:border-r-0"
-              />
-            ))}
-          </div>
-          <div className="flex ">
-            {Array.from({ length: 5 }).map((_, idx: number) => (
-              <Box
-                key={`box-${idx}`}
-                className=" flex-1 aspect-square border-r border-b border-zinc-800 [&:last-child]:border-r-0"
-              />
-            ))}
-          </div>
-          <div className="flex ">
-            {Array.from({ length: 5 }).map((_, idx: number) => (
-              <Box
-                key={`box-${idx}`}
-                className=" flex-1 aspect-square border-r border-zinc-800 [&:last-child]:border-r-0"
-              />
-            ))}
-          </div>
+        <div className="aspect-square size-[40rem] border border-zinc-800 [&>:last-child>*]:border-b-0">
+          {Array.from({ length: 5 }).map((_, idx: number) => (
+            <div className="flex " key={`boxGroup-${idx}`}>
+              {Array.from({ length: 5 }).map((_, idx: number) => (
+                <Box
+                  key={`box-${idx}`}
+                  className=" flex-1 aspect-square border-r border-b border-cyan-900 [&:last-child]:border-r-0"
+                />
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </div>
