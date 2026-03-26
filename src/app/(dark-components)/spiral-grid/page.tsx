@@ -66,6 +66,7 @@ export default function Disco() {
     let isMounted = true;
 
     const spiralTraversal = getSpiralTraversalIndices(gridArr.length, cols);
+    console.log("spiralTraversal - - -", spiralTraversal);
     let traversalStep = 0;
 
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
