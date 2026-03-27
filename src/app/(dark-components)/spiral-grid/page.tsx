@@ -52,7 +52,7 @@ export default function Disco() {
   ];
 
   const cols = gridArr[0]?.length ?? 0;
-  const total = useMemo(() => gridArr.length * cols, [gridArr.length, cols]);
+  const total = gridArr.length * cols;
 
   const [activeColor, setActiveColor] = useState<string | null>(null);
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
