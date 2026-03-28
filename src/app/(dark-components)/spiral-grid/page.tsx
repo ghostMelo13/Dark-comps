@@ -3,6 +3,7 @@ import { HTMLProps, useEffect, useMemo, useState } from "react";
 
 function getSpiralTraversalIndices(rowCount: number, columnCount: number) {
   const traversal: number[] = [];
+  console.log("clumnCont", columnCount);
 
   let topRow = 0;
   let bottomRow = rowCount - 1;
@@ -62,7 +63,6 @@ export default function Disco() {
 
     const intervalMs = 650; // one box after another
     const blinkMs = 180; // how long each blink lasts
-
     let isMounted = true;
 
     const spiralTraversal = getSpiralTraversalIndices(gridArr.length, cols);
