@@ -128,8 +128,6 @@ export default function Disco() {
                     className={[
                       "flex flex-1 aspect-square items-center justify-center border-r border-b text-white tabular-nums last:border-r-0",
                       "border-cyan-900 transition-colors duration-150",
-                      // isActive ? "bg-cyan-500/30 border-cyan-200 animate-pulse" : "bg-transparent",
-                      // isActive ? `bg-[${colorMixer()}]` : "bg-transparent",
                     ].join(" ")}
                     style={
                       isActive ? { backgroundColor: activeColor ?? undefined } : undefined
