@@ -1,5 +1,3 @@
-// Wavvy text effect
-
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
 // import { AnimatePresence, motion, transform } from "motion/react";
