@@ -4,7 +4,7 @@ import ShowcaseContainer from "@/components/comp-showcase-container";
 // import { useMemo, useRef, useState } from "react";
 
 import { useEffect, useMemo, useState } from "react";
-// import { Ring } from "./ring";
+import { Ring } from "./ring";
 
 type ViewState = "default" | "phrase" | "key" | "remove";
 
@@ -14,7 +14,7 @@ export default function DynamicIsland() {
   const content = useMemo(() => {
     switch (view) {
       case "ring":
-      // return <Ring />;
+        return <Ring />;
       case "idle":
         return <div className="h-7" />;
     }
