@@ -1,6 +1,6 @@
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
-// import { AnimatePresence, motion, transform } from "motion/react";
+import { AnimatePresence, motion, transform } from "motion/react";
 // import { useMemo, useRef, useState } from "react";
 
 import { useEffect, useMemo, useState } from "react";
@@ -22,9 +22,13 @@ export default function DynamicIsland() {
   return (
     <div className="relative w-full h-full min-h-screen flex flex-col justify-center items-center overflow-hidden bg-zinc-50">
       <div className="flex h-[160px] justify-center">
-        <div className="h-fit min-w-[100px] overflow-hidden rounded-full bg-black">
+        <motion.div
+          style={{ borderRadius: 9999 }}
+          className="h-fit min-w-[100px] overflow-hidden bg-black"
+          layout
+        >
           {content}
-        </div>
+        </motion.div>
       </div>
       <div className="flex justify-center gap-4">
         <button
