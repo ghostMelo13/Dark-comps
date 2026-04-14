@@ -16,11 +16,9 @@ export function Ring() {
   }, [isSilent]);
 
   return (
-    <div
-      className={clsx(
-        "relative flex h-7 items-center justify-between px-2.5",
-        isSilent ? "w-[148px]" : "w-32"
-      )}
+    <motion.div
+      className="relative flex h-7 items-center justify-between px-2.5"
+      animate={{ width: isSilent ? 148 : 128 }}
     >
       {isSilent ? (
         <div className="absolute left-[5px] h-[18px] w-10 rounded-full bg-[#FD4F30]" />
@@ -56,6 +54,6 @@ export function Ring() {
           <span className="text-xs font-medium text-white">Ring</span>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 }
