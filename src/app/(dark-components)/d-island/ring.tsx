@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 
 export function Ring() {
   const [isSilent, setIsSilent] = useState(false);
@@ -21,12 +21,33 @@ export function Ring() {
       animate={{ width: isSilent ? 148 : 128 }}
       transition={{ type: "spring", bounce: 0.5 }}
     >
-      {isSilent ? (
-        <div className="absolute left-[5px] h-[18px] w-10 rounded-full bg-[#FD4F30]" />
-      ) : null}
-      <div className="relative h-[12.75px] w-[11.25px]">
+      <AnimatePresence>
+        {isSilent ? (
+          <motion.div
+            initial={{ width: 0, opacity: 0, filter: "blur(4px)" }}
+            animate={{
+              width: 40,
+              opacity: 1,
+              filter: "blur(0px)",
+            }}
+            exit={{ width: 0, opacity: 0, filter: "blur(4px)" }}
+            transition={{ type: "spring", bounce: 0.35 }}
+            className="absolute left-[5px] h-[18px] w-10 rounded-full bg-[#FD4F30]"
+          />
+        ) : null}
+      </AnimatePresence>
+      <motion.div
+        initial={false}
+        className="relative h-[12.75px] w-[11.25px]"
+        animate={{
+          rotate: isSilent
+            ? [0, -15, 5, -2, 0]
+            : [0, 20, -15, 12.5, -10, 10, -7.5, 7.5, -5, 5, 0],
+          x: isSilent ? 9 : 0,
+        }}
+      >
         <svg
-          className="absolute inset-0"
+          className="inset-0"
           width="11.25"
           height="12.75"
           viewBox="0 0 15 17"
@@ -38,16 +59,24 @@ export function Ring() {
             fill="white"
           />
         </svg>
-        {isSilent ? (
-          <div className="absolute inset-0 h-5 -translate-y-[5px] translate-x-[5px] rotate-[-40deg]">
-            <div className="h-4 w-fit rounded-full">
+        <div className="absolute inset-0">
+          <div className="h-5 -translate-y-[5px] translate-x-[5.25px] rotate-[-40deg] overflow-hidden">
+            <motion.div
+              animate={{ height: isSilent ? 16 : 0 }}
+              transition={{
+                ease: "easeInOut",
+                duration: isSilent ? 0.125 : 0.05,
+                delay: isSilent ? 0.15 : 0,
+              }}
+              className="w-fit rounded-full"
+            >
               <div className="flex h-full w-[3px] items-center justify-center rounded-full bg-[#FD4F30]">
                 <div className="h-full w-[0.75px] rounded-full bg-white" />
               </div>
-            </div>
+            </motion.div>
           </div>
-        ) : null}
-      </div>
+        </div>
+      </motion.div>
       <div className="ml-auto flex items-center">
         <AnimatePresence mode="popLayout" initial={false}>
           {isSilent ? (
