@@ -4,16 +4,12 @@ import { darkRegistry } from "@/components/registry/animated";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import appRoutes from "@/lib/routes.json";
 
 export default function Home() {
-  const components = useMemo(
-    () => [...darkRegistry].sort((a, b) => a.day - b.day),
-    []
-  );
+  const components = useMemo(() => [...darkRegistry].sort((a, b) => a.day - b.day), []);
   const [tagsBySlug, setTagsBySlug] = useState<Record<string, string[]>>(() =>
-    Object.fromEntries(
-      components.map((comp) => [comp.slug, comp.tags ?? []])
-    )
+    Object.fromEntries(components.map((comp) => [comp.slug, comp.tags ?? []]))
   );
   const [dialogOpen, setDialogOpen] = useState(false);
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -49,9 +45,7 @@ export default function Home() {
 
   return (
     <main className="flex flex-col justify-start items-center bg-zinc-950 text-zinc-300 min-h-screen">
-      <div className="font-mono font-normal mt-14">
-        Dark UI Components
-      </div>
+      <div className="font-mono font-normal mt-14">Dark UI Components</div>
       <div className="comps-contain mt-10 w-full max-w-7xl grid grid-cols-4 gap-3 pb-12">
         {components.map((comp, index) => (
           <Link key={index} href={`/dark-anim/${comp.slug}`}>
@@ -67,9 +61,10 @@ export default function Home() {
                 {(tagsBySlug[comp.slug] ?? []).map((tag) => (
                   <span
                     key={`${comp.slug}-${tag}`}
-                    className={cn('text-[11px] uppercase tracking-wide px-2 py-1 border text-zinc-400',
-                    tag === 'added' ? 'border-green-800' : 'border-zinc-700'
-                  )}
+                    className={cn(
+                      "text-[11px] uppercase tracking-wide px-2 py-1 border text-zinc-400",
+                      tag === "added" ? "border-green-800" : "border-zinc-700"
+                    )}
                   >
                     {tag}
                   </span>
@@ -87,6 +82,26 @@ export default function Home() {
                 Add tag
               </button>
             </li>
+          </Link>
+        ))}
+      </div>
+
+      <div className="font-mono font-normal mt-10">Other Pages</div>
+      <div className="mt-6 w-full max-w-7xl grid grid-cols-2 md:grid-cols-4 gap-3 pb-24">
+        {appRoutes.map((route, index) => (
+          <Link key={index} href={route.path}>
+            <div className="group flex flex-col justify-between relative p-6 border border-dashed border-zinc-700 hover:bg-zinc-900 h-full transition-colors">
+              <span className="opacity-0 group-hover:opacity-100 w-2 h-2 border-l border-t border-zinc-300 absolute -top-[1px] -left-[1px] transition-opacity" />
+              <span className="opacity-0 group-hover:opacity-100 w-2 h-2 border-r border-t border-zinc-300 absolute -top-[1px] -right-[1px] transition-opacity" />
+              <span className="opacity-0 group-hover:opacity-100 w-2 h-2 border-l border-b border-zinc-300 absolute -bottom-[1px] -left-[1px] transition-opacity" />
+              <span className="opacity-0 group-hover:opacity-100 w-2 h-2 border-r border-b border-zinc-300 absolute -bottom-[1px] -right-[1px] transition-opacity" />
+              <span className="text-zinc-300 group-hover:text-zinc-100 font-medium transition-colors">
+                {route.name}
+              </span>
+              <div className="mt-3 text-xs font-mono text-zinc-500 group-hover:text-zinc-400 transition-colors">
+                {route.path}
+              </div>
+            </div>
           </Link>
         ))}
       </div>
@@ -128,8 +143,9 @@ export default function Home() {
               {(activeSlug ? tagsBySlug[activeSlug] : [])?.map((tag) => (
                 <span
                   key={`dialog-${tag}`}
-                  className={cn('text-[11px] uppercase tracking-wide px-2 py-1 border text-zinc-400',
-                    tag === 'added' ? 'border-green-400' : 'border-zinc-700'
+                  className={cn(
+                    "text-[11px] uppercase tracking-wide px-2 py-1 border text-zinc-400",
+                    tag === "added" ? "border-green-400" : "border-zinc-700"
                   )}
                 >
                   {tag}
