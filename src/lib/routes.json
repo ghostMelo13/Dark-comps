@@ -24,6 +24,10 @@
     "path": "/play"
   },
   {
+    "name": "Smooth-nav",
+    "path": "/smooth-nav"
+  },
+  {
     "name": "Spiral-grid",
     "path": "/spiral-grid"
   },
