@@ -79,6 +79,35 @@
     0px 8px 16px -4px rgba(0, 0, 0, 0.04);
   height: var(--radix-navigation-menu-viewport-height);
   width: var(--radix-navigation-menu-viewport-width);
+  transition:
+    width 0.25s ease,
+    height 0.25s ease;
+  transform-origin: top center;
+}
+
+.viewport[data-state="open"] {
+  animation: scaleIn 200ms ease;
+}
+
+.viewport[data-state="closed"] {
+  animation: scaleOut 200ms ease;
+}
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes scaleOut {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
 }
 
 .list {
