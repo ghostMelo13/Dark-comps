@@ -1,9 +1,7 @@
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
-// Import the hooks we need from Framer Motion
 import { motion, useMotionValue, useTransform } from "framer-motion"; // "motion/react" is an alias
 import { useEffect, useState } from "react";
-// I removed the unused imports
 
 export default function StatusChips() {
   const [value, setValue] = useState<number>(30);
@@ -45,9 +43,6 @@ export default function StatusChips() {
                 originY: 1, // Scale from the bottom-center
               }}
             >
-              {/* This motion.span's child is the `rounded` motionValue.
-                It will update without re-rendering the component.
-              */}
               <motion.span>{rounded}</motion.span>
             </motion.div>
 
@@ -61,7 +56,6 @@ export default function StatusChips() {
               onChange={(e) => setValue(Number(e.target.value))}
             />
           </div>
-          {/* <div className="text-sm opacity-70">Value: {value}</div> */}
         </div>
       </div>
     </ShowcaseContainer>
