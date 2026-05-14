@@ -1,19 +1,24 @@
 "use client";
 import ShowcaseContainer from "@/components/comp-showcase-container";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Dark36() {
+  const TEXTS = ["Collection", "Get Started", "Exploration", "Go Start Now"];
+
   const [text, setText] = useState("Get Started");
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setText(TEXTS[Math.floor(Math.random() * TEXTS.length)]);
+    }, 1500);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <ShowcaseContainer>
       <div className="relative w-full h-full flex flex-col gap-8 items-center justify-center overflow-hidden">
-        <motion.button
-          className="px-5 py-2 text-zinc-300 font-semibold rounded-xl flex items-center justify-center w-[9rem] cursor-pointer select-none"
-          onMouseEnter={() => setText("Go Start Now")}
-          onMouseLeave={() => setText("Get Started")}
-        >
+        <motion.button className="px-5 py-2 text-zinc-300 font-semibold rounded-xl text-3xl flex items-center justify-center w-[9rem] cursor-pointer select-none">
           <Morph>{text}</Morph>
         </motion.button>
       </div>
