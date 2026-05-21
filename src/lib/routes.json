@@ -12,6 +12,10 @@
     "path": "/family/1"
   },
   {
+    "name": "Folder",
+    "path": "/folder"
+  },
+  {
     "name": "Icons - Hand-click",
     "path": "/icons/hand-click"
   },
@@ -32,6 +36,10 @@
     "path": "/spiral-grid"
   },
   {
+    "name": "Letter-swap",
+    "path": "/letter-swap"
+  },
+  {
     "name": "Exp - Repeating-lines",
     "path": "/exp/repeating-lines"
   },
@@ -50,6 +58,10 @@
   {
     "name": "Exp - Shaders - Pixel1",
     "path": "/exp/shaders/pixel1"
+  },
+  {
+    "name": "Recreate - Apple - Iphone",
+    "path": "/recreate/apple/iphone"
   },
   {
     "name": "Text - Animated-number",

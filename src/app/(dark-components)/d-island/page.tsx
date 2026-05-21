@@ -62,7 +62,10 @@ export default function DynamicIsland() {
           </motion.div>
 
           <div className="pointer-events-none absolute top-0 left-1/2 flex h-[200px] w-[300px] -translate-x-1/2 items-start justify-center">
-            <AnimatePresence mode="popLayout" custom={ANIMATION_VARIANTS[variantKey as keyof typeof ANIMATION_VARIANTS]}>
+            <AnimatePresence
+              mode="popLayout"
+              custom={ANIMATION_VARIANTS[variantKey as keyof typeof ANIMATION_VARIANTS]}
+            >
               <motion.div
                 initial={{ opacity: 0 }}
                 exit="exit"
@@ -94,15 +97,15 @@ export default function DynamicIsland() {
   );
 }
 
-const variants = {
-  exit: (transition: any) => {
-    return {
-      ...transition,
-      opacity: [1, 0],
-      filter: "blur(5px)",
-    };
-  },
-};
+// const variants = {
+//   exit: (transition: any) => {
+//     return {
+//       ...transition,
+//       opacity: [1, 0],
+//       filter: "blur(5px)",
+//     };
+//   },
+// };
 
 const ANIMATION_VARIANTS = {
   "ring-idle": {
@@ -126,6 +129,18 @@ const ANIMATION_VARIANTS = {
     bounce: 0.3,
   },
 } as const;
+
+type AnimationCustom = (typeof ANIMATION_VARIANTS)[keyof typeof ANIMATION_VARIANTS];
+
+const variants = {
+  exit: (transition: AnimationCustom) => {
+    return {
+      ...transition,
+      opacity: [1, 0],
+      filter: "blur(5px)",
+    };
+  },
+};
 
 type BounceVariantKey = keyof typeof BOUNCE_VARIANTS;
 
