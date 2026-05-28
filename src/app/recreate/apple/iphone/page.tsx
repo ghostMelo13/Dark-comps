@@ -1,7 +1,7 @@
 export default function IphonePage() {
   return (
     <>
-      <div className="min-h-screen w-screen flex flex-col">
+      <div className="flex min-h-screen w-full flex-col overflow-x-hidden">
         <CardsDemo />
       </div>
     </>
@@ -55,22 +55,28 @@ export const CardsDemo = () => {
   ];
 
   return (
-    <div className="w-full overflow-hidden py-32">
+    <div className="w-full min-h-screen overflow-hidden py-32 bg-[#F5F5F7]">
       <div className="mx-auto max-w-6xl px-4">
         <h2 className="text-5xl font-semibold tracking-tight">
           Get to know your iPhone.
         </h2>
       </div>
 
-      <div className={`flex gap-4 overflow-x-auto pb-2 `}>
-        {items.map((item: any, index) => (
-          <div
-            key={item.title}
-            className="rounded-3xl h-180 w-100 shrink-0 overflow-hidden"
-          >
-            <img src={item.image} alt={item.title} />
-          </div>
-        ))}
+      <div className="mt-8 w-full min-w-0 overflow-x-auto overscroll-x-contain no-scrollbar">
+        <div className="flex w-max gap-4 px-4">
+          {items.map((item) => (
+            <div
+              key={item.title}
+              className="relative h-140 w-[376px] shrink-0 overflow-hidden rounded-3xl bg-zinc-700"
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="absolute inset-0 w-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
