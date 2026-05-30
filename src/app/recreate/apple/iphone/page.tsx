@@ -8,8 +8,14 @@ export default function IphonePage() {
   );
 }
 
+type CardItem = {
+  title: string;
+  description: React.ReactNode;
+  image: string;
+};
+
 export const CardsDemo = () => {
-  const items = [
+  const items: CardItem[] = [
     {
       title: "Apple Trade In",
       description: "Save on a new iPhone with a trade‑in.",
@@ -18,7 +24,13 @@ export const CardsDemo = () => {
     },
     {
       title: "Ways to Buy",
-      description: "Pay over time, interest‑free.",
+      description: (
+        <>
+          Pay over time,
+          <br />
+          interest‑free.
+        </>
+      ),
       image:
         "https://www.apple.com/v/iphone/home/cj/images/overview/incentive/buy__gdo4oaj4ekmm_large_2x.jpg",
     },
@@ -62,21 +74,26 @@ export const CardsDemo = () => {
         </h2>
       </div>
 
-      <div className="mt-8 w-full min-w-0 overflow-x-auto overscroll-x-contain no-scrollbar">
-        <div className="flex w-max gap-4 px-4">
-          {items.map((item) => (
-            <div
-              key={item.title}
-              className="relative h-140 w-[376px] shrink-0 overflow-hidden rounded-3xl bg-zinc-700"
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="absolute inset-0 w-full object-cover"
-              />
+      <div className="mt-8 flex gap-4 snap-x snap-mandatory w-full min-w-0 overflow-x-auto overscroll-x-contain no-scrollbar">
+        {items.map((item) => (
+          <div
+            key={item.title}
+            className="relative snap-start h-140 w-[376px] shrink-0 overflow-hidden rounded-3xl bg-white"
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              className="absolute bottom-0 w-full object-cover"
+            />
+
+            <div className="p-8 flex flex-col gap-3">
+              <h2 className="text-[17px] font-semibold text-black">{item.title}</h2>
+              <p className="text-2xl font-semibold text-black text-balance">
+                {item.description}
+              </p>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </div>
   );
