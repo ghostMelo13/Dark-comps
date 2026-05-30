@@ -1,3 +1,6 @@
+"use client";
+import { motion } from "motion/react";
+
 export default function IphonePage() {
   return (
     <>
@@ -66,6 +69,17 @@ export const CardsDemo = () => {
     },
   ];
 
+  const startEndInset =
+    "pl-[max(1rem,calc((100vw-72rem)/2+0.5rem))] " +
+    "pr-[max(1rem,calc((100vw-72rem)/2+0.5rem))] " +
+    "scroll-pl-[max(1rem,calc((100vw-72rem)/2+0.5rem))]";
+
+  const CARD_HOVER_TRANSITION = {
+    type: "spring" as const,
+    stiffness: 120,
+    damping: 15,
+  };
+
   return (
     <div className="w-full min-h-screen overflow-hidden py-32 bg-[#F5F5F7]">
       <div className="mx-auto max-w-6xl px-4">
@@ -74,11 +88,15 @@ export const CardsDemo = () => {
         </h2>
       </div>
 
-      <div className="mt-8 flex gap-4 snap-x snap-mandatory w-full min-w-0 overflow-x-auto overscroll-x-contain no-scrollbar">
+      <div
+        className={`mt-8 flex gap-4 py-6 w-full min-w-0 overflow-x-auto overscroll-x-contain no-scrollbar snap-x snap-mandatory ${startEndInset}`}
+      >
         {items.map((item) => (
-          <div
+          <motion.div
+            whileHover={{ scale: 1.018 }}
+            transition={CARD_HOVER_TRANSITION}
             key={item.title}
-            className="relative snap-start h-140 w-[376px] shrink-0 overflow-hidden rounded-3xl bg-white"
+            className="relative snap-start h-140 w-[336px] shrink-0 overflow-hidden rounded-3xl bg-white"
           >
             <img
               src={item.image}
@@ -92,7 +110,7 @@ export const CardsDemo = () => {
                 {item.description}
               </p>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>
