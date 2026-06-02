@@ -18,22 +18,21 @@ export default function GoatedTextPage() {
           <span className="inline-flex items-center gap-1 align-middle">
             <span className="text-2xl">🤖</span>
           </span>{" "}
-          AI era, everyone is shipping fast. Speed is no longer the bottleneck.
-          The new{" "}
+          AI era, everyone is shipping fast. Speed is no longer the bottleneck. The new{" "}
           <span className="inline-flex items-center gap-1 align-middle">
             <span className="text-2xl">🏆</span>
           </span>{" "}
-          edge is shipping tastefully with quality, restraint, and a focus on
-          user experience.
+          edge is shipping tastefully with quality, restraint, and a focus on user
+          experience.
         </span>
       </p>
 
       {/* Second paragraph */}
       <p className="text-[#222] text-3xl leading-relaxed font-normal mb-16">
         We work at the intersection of design and code. Unlike most designers or
-        developers, we understand both deeply. From design tokens and components
-        to the full design-to-dev workflow. We hand off designs in a way that
-        makes vibe-coding easier and faster.
+        developers, we understand both deeply. From design tokens and components to the
+        full design-to-dev workflow. We hand off designs in a way that makes vibe-coding
+        easier and faster.
       </p>
 
       {/* Buttons */}
@@ -48,3 +47,5 @@ export default function GoatedTextPage() {
     </div>
   );
 }
+
+// Inspo : https://x.com/writenicecode/status/2061695877379744023
