@@ -2,50 +2,46 @@ export default function GoatedTextPage() {
   return (
     <div className="min-h-screen bg-white px-8 py-12 max-w-4xl">
       {/* First paragraph */}
-      <p className="text-[#222] text-base leading-relaxed font-normal mb-8">
-        <span className="group">
-          <W>Our goal is to help you</W>{" "}
+      <p className="text-[#888] text-base leading-relaxed font-normal mb-8">
+        <span className="group hover:text-[#222]">
+          Our goal is to help you{" "}
           <span className="inline-flex items-center gap-1">
             <span className="text-base">✏️</span>
-            <span className="text-blue-500 font-bold">design</span>
+            <W className="text-blue-500">design</W>
           </span>{" "}
-          <W>a product that feels simple, clear, and</W>{" "}
+          a product that feels simple, clear, and{" "}
           <span className="inline-flex items-center gap-1">
             <span className="text-base">❤️</span>
-            <span className="text-red-500 font-bold">delight</span>
+            <W className="text-red-500">delight</W>
           </span>{" "}
-          <W>to use.</W>
+          to use.
         </span>{" "}
-        <span className="group">
-          <W>In this</W>{" "}
+        <span className="group hover:text-[#222]">
+          In this{" "}
           <span className="inline-flex items-center gap-1">
             <span className="text-base">🤖</span>
-            <span>AI</span>
+            <W>AI</W>
           </span>{" "}
-          <W>era, everyone is shipping fast. Speed is no longer the bottleneck.</W>
+          era, everyone is shipping fast. Speed is no longer the bottleneck.
         </span>{" "}
-        <span className="group">
-          <W>The new</W>{" "}
+        <span className="group hover:text-[#222]">
+          The new{" "}
           <span className="inline-flex items-center gap-1">
             <span className="text-base">🏆</span>
-            <span>edge</span>
+            <W>edge</W>
           </span>{" "}
-          <W>
-            is shipping tastefully with quality, restraint, and a focus on user
-            experience.
-          </W>
+          is shipping tastefully with quality, restraint, and a focus on user
+          experience.
         </span>
       </p>
 
       {/* Second paragraph */}
-      <p className="text-[#222] text-base leading-relaxed font-normal mb-10">
-        <span className="group">  
-          <span>
-            We work at the intersection of design and code. Unlike most designers or
-            developers, we understand both deeply. From design tokens and components to
-            the full design-to-dev workflow. We hand off designs in a way that makes
-            vibe-coding easier and faster.
-          </span>
+      <p className="text-[#888] text-base leading-relaxed font-normal mb-10">
+        <span className="group hover:text-[#222]">
+          We work at the intersection of design and code. Unlike most designers or
+          developers, we understand both deeply. From design tokens and components to
+          the full design-to-dev workflow. We hand off designs in a way that makes
+          vibe-coding easier and faster.
         </span>
       </p>
 
@@ -62,25 +58,24 @@ export default function GoatedTextPage() {
   );
 }
 
-function W({ children }: { children: string }) {
-  const parts = children.split(/(\s+)/);
+function W({
+  children,
+  className = "",
+}: {
+  children: string;
+  className?: string;
+}) {
   return (
-    <>
-      {parts.map((part, i) =>
-        /^\s+$/.test(part) ? (
-          part
-        ) : (
-          <span key={i} className="relative inline-block">
-            <span aria-hidden="true" className="opacity-0">
-              {part}
-            </span>
-            <span className="absolute inset-0 flex items-center justify-center group-hover:font-semibold">
-              {part}
-            </span>
-          </span>
-        )
-      )}
-    </>
+    <span className="relative inline-block">
+      <span aria-hidden="true" className="opacity-0">
+        {children}
+      </span>
+      <span
+        className={`absolute inset-0 flex items-center justify-center group-hover:font-semibold ${className}`}
+      >
+        {children}
+      </span>
+    </span>
   );
 }
 
