@@ -20,7 +20,7 @@ export default function GoatedTextPage() {
           In this{" "}
           <span className="inline-flex items-center gap-1">
             <span className="text-base">🤖</span>
-            <W>AI</W>
+            <W className="group-hover:text-yellow-500">AI</W>
           </span>{" "}
           era, everyone is shipping fast. Speed is no longer the bottleneck.
         </span>{" "}
@@ -28,7 +28,7 @@ export default function GoatedTextPage() {
           The new{" "}
           <span className="inline-flex items-center gap-1">
             <span className="text-base">🏆</span>
-            <W>edge</W>
+            <W className="group-hover:text-green-700">edge</W>
           </span>{" "}
           is shipping tastefully with quality, restraint, and a focus on user
           experience.
