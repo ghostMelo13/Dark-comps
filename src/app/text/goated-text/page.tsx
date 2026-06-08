@@ -2,8 +2,8 @@ export default function GoatedTextPage() {
   return (
     <div className="min-h-screen bg-white px-8 py-12 max-w-4xl">
       {/* First paragraph — black by default; hovering a chunk dims the others */}
-      <p className="text-[#222] text-base leading-relaxed font-normal mb-8 [&:has(.chunk:hover)_.chunk:not(:hover)]:text-[#bdbdbd]">
-        <span className="chunk group transition-colors duration-[260ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
+      <p className="text-[#222] text-base leading-relaxed font-normal mb-8 [&:has(.chunk:hover)_.chunk:not(:hover)]:text-[#bdbdbd] transition-all duration-500">
+        <span className="chunk group transition-colors duration-[300ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
           Our goal is to help you{" "}
           <span className="inline-flex items-center gap-1">
             <span className="text-base">✏️</span>
