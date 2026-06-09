@@ -1,6 +1,7 @@
-import { AnimatedComponentMeta } from "./types";
+import { AnimatedComponentMeta, RegistryEntry } from "./types";
 
-export const darkRegistry: AnimatedComponentMeta[] = [
+export const darkRegistry: RegistryEntry[] = [
+  { type: "separator", title: "October 2025", day: 0 },
   {
     slug: "dark1",
     title: "Tubelight Accordion",
@@ -260,6 +261,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-10-31",
     load: () => import("../animated/dark32/index"),
   },
+  { type: "separator", title: "November 2025", day: 32.5 },
   {
     slug: "dark33",
     title: "Bouncy Input Warning",
@@ -316,6 +318,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2025-11-27",
     load: () => import("../animated/dark39/index"),
   },
+  { type: "separator", title: "February 2026", day: 39.5 },
   {
     slug: "dark40",
     title: "Safe Triangle",
@@ -324,6 +327,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
     createdAt: "2026-02-24",
     load: () => import("../animated/dark40/index"),
   },
+  { type: "separator", title: "March 2026", day: 40.5 },
   {
     slug: "dark41",
     title: "Claude Logo",
@@ -343,5 +347,7 @@ export const darkRegistry: AnimatedComponentMeta[] = [
 ];
 
 export const darkComponentsBySlug = Object.fromEntries(
-  darkRegistry.map((c) => [c.slug, c])
+  darkRegistry
+    .filter((e): e is AnimatedComponentMeta => e.type !== "separator")
+    .map((c) => [c.slug, c])
 ) as Record<string, AnimatedComponentMeta>;
