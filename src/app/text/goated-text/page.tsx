@@ -2,8 +2,8 @@ export default function GoatedTextPage() {
   return (
     <div className="min-h-screen bg-white px-8 py-12 max-w-4xl">
       {/* First paragraph — black by default; hovering a chunk dims the others */}
-      <p className="text-[#222] text-base leading-relaxed font-normal mb-8 [&:has(.chunk:hover)_.chunk:not(:hover)]:text-[#bdbdbd] transition-all duration-500">
-        <span className="chunk group transition-colors duration-[300ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
+      <p className="text-[#222] text-base leading-relaxed font-normal mb-8 [&:has(.chunk:hover)_.chunk:not(:hover)]:text-[#bdbdbd]">
+        <span className="chunk cursor-default group transition-colors duration-[800ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
           Our goal is to help you{" "}
           <span className="inline-flex items-center gap-1">
             <span className="text-base">✏️</span>
@@ -16,7 +16,7 @@ export default function GoatedTextPage() {
           </span>{" "}
           to use.
         </span>{" "}
-        <span className="chunk group transition-colors duration-[260ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
+        <span className="chunk cursor-default group transition-colors duration-[800ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
           In this{" "}
           <span className="inline-flex items-center gap-1">
             <span className="text-base">🤖</span>
@@ -24,7 +24,7 @@ export default function GoatedTextPage() {
           </span>{" "}
           era, everyone is shipping fast. Speed is no longer the bottleneck.
         </span>{" "}
-        <span className="chunk group transition-colors duration-[260ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
+        <span className="chunk cursor-default group transition-colors duration-[800ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
           The new{" "}
           <span className="inline-flex items-center gap-1">
             <span className="text-base">🏆</span>
@@ -71,7 +71,7 @@ function W({
         {children}
       </span>
       <span
-        className={`absolute inset-0 flex items-center justify-center transition-[color,font-weight] duration-[260ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:font-semibold ${className}`}
+        className={`absolute inset-0 flex items-center justify-center transition-[color,font-weight]  duration-[800ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:font-semibold ${className}`}
       >
         {children}
       </span>
