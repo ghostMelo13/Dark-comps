@@ -351,3 +351,17 @@ export const darkComponentsBySlug = Object.fromEntries(
     .filter((e): e is AnimatedComponentMeta => e.type !== "separator")
     .map((c) => [c.slug, c])
 ) as Record<string, AnimatedComponentMeta>;
+
+
+
+
+
+/*
+ Separator support (types.ts + animated.ts):
+  - New SeparatorEntry type: { type: "separator", title: string, day: number }
+  - RegistryEntry = AnimatedComponentMeta | SeparatorEntry union exported from types
+  - 4 separators added at the natural month boundaries: October 2025 (day 0), November 2025 (day 32.5), February 2026 (day 39.5), March 2026 (day 40.5)
+  - Each renders as a full-width col-span-4 row with a dashed divider line — same dashed aesthetic as the component cards
+
+  To add more separators, just insert { type: "separator", title: "Your Title", day: X.5 } at the desired position in animated.ts.
+*/
