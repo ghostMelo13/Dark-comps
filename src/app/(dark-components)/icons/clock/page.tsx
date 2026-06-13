@@ -10,7 +10,13 @@ import {
   easeInOut,
 } from "motion/react";
 import { useAnimateVariant } from "./use-animate-variant";
-import { bellsVariants } from "./clock-variants";
+import {
+  bellsVariants,
+  backgroundVariants,
+  clockVariants,
+  clockAndBellsVariants,
+  bellVariants,
+} from "./clock-variants";
 
 const INITIAL_HOUR_ROTATION = 120;
 
@@ -21,6 +27,39 @@ export default function ClockAnimation() {
     animateVariant('[data-animate="bells"]', bellsVariants.idle);
   }, [animateVariant]);
 
+  const animateClockVariant = (variant) => {
+    const animations = [
+      animateVariant("[data-animate='clock']", clockVariants[variant]),
+      animateVariant(
+        "[data-animate='clock-and-bells']",
+        clockAndBellsVariants[variant],
+      ),
+      animateVariant('[data-animate="bells"]', bellsVariants[variant]),
+      ...Array.from({ length: 2 }, (_, i) =>
+        animateVariant(
+          `[data-animate="bell"][data-index='${i}']`,
+          typeof bellVariants[variant] === "function"
+            ? bellVariants[variant](i)
+            : bellVariants[variant],
+        ),
+      ),
+      animateVariant(
+        '[data-animate="background"]',
+        backgroundVariants[variant],
+      ),
+    ].filter(Boolean);
+
+    return Promise.all(animations);
+  };
+
+  const handleMouseEnter = () => {
+    animateClockVariant("hover");
+  };
+
+  const handleMouseLeave = () => {
+    animateClockVariant("initial");
+  };
+
   return (
     <svg
       width="155"
@@ -30,7 +69,11 @@ export default function ClockAnimation() {
       xmlns="http://www.w3.org/2000/svg"
       className="overflow-visible!"
     >
-      <g ref={scope}>
+      <g
+        ref={scope}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
         <g data-animate="background" filter="url(#filter7_clock_359_1453)">
           <path
             d="M86.0337 0.868621C128.43 6.67762 158.875 40.0266 154.034 75.3566C152.498 86.5686 147.592 96.6336 140.254 104.964C134.113 111.937 132.037 122.368 137.526 129.865L139.354 132.361C139.858 133.052 140.226 133.835 140.436 134.665C141.863 140.348 135.764 144.958 130.686 142.033L109.869 130.044C107.05 128.419 103.811 127.672 100.565 127.897L98.1097 128.067C88.7577 129.878 78.7507 130.213 68.5047 128.809C26.1097 123 -4.33427 89.6506 0.505733 54.3216C5.34673 18.9916 43.6387 -4.93938 86.0337 0.868621Z"

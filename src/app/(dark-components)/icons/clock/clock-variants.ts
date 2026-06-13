@@ -1,13 +1,61 @@
-import { easeInOut } from "motion/react";
+import { easeInOut, easeOut, linear } from "motion/react";
+
 const REPEAT_DELAY = 2;
 const CLOCK_CENTER = "76.3174px 69.5132px";
 
+const backgroundVariants = {
+  initial: {
+    transform: "rotate(0deg) scale(1)",
+  },
+  hover: {
+    transform: [
+      "rotate(0deg) scale(1)",
+      "rotate(-4deg) scale(0.99)",
+      "rotate(-3deg) scale(1)",
+    ],
+    transition: {
+      duration: 0.3,
+      ease: easeOut,
+    }
+  },
+}
+
+const clockVariants = {
+  initial: { x: "0px" },
+  hover: {
+    x: ["0px", "-1.5px", "1.75px", "-1.75px", "1.75px", "-1.5px", "0px"],
+    transition: {
+      x: {
+        duration: 0.25,
+        repeat: Infinity,
+        ease: linear,
+      },
+    },
+  },
+}
+
 const bellsVariants = {
   initial: {
+    y: 0,
     rotate: 0,
     transformOrigin: CLOCK_CENTER,
   },
+  hover: {
+    y: [0, -8],
+    rotate: 0,
+    transition: {
+      y: {
+        duration: 3,
+        ease: easeOut,
+      },
+      rotate: {
+        duration: 0.3,
+        ease: easeOut,
+      }
+    },
+  },
   idle: {
+    y: 0,
     rotate: [0, -10, 10, 0],
     transition: {
       duration: 1,
@@ -20,4 +68,48 @@ const bellsVariants = {
   },
 };
 
-export { bellsVariants };
+const clockAndBellsVariants = {
+  initial: {
+    transform: "translateY(0px) rotate(0deg) scale(1)",
+  },
+  hover: {
+    transform: [
+      "translateY(0px) rotate(0deg) scale(1)",
+      "translateY(-3px) rotate(0deg) scale(1)",
+    ],
+    transition: {
+      duration: 0.3,
+      ease: easeOut,
+    }
+  }
+};
+
+const bellVariants = {
+  initial: {
+    x: "0px",
+    rotate: "0deg",
+  },
+  hover: (i: number) => ({
+    x: i === 0 ? ["0px", "-2px", "2px", "-2px", "2px", "-2px", "0%"] : ["0px", "1.5px", "-1.5px", "1.5px", "-1.5px", "1.5px", "0%"],
+    rotate: i === 0 ? "0deg" : ["0deg", "-8deg"],
+    transition: {
+      x: {
+        duration: 0.25,
+        repeat: Infinity,
+        ease: linear,
+      },
+      rotate: {
+        duration: 3,
+        ease: easeOut,
+      },
+    },
+  }),
+};
+
+export {
+  backgroundVariants,
+  clockVariants,
+  clockAndBellsVariants,
+  bellsVariants,
+  bellVariants,
+};
