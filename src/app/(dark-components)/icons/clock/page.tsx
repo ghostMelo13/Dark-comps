@@ -19,9 +19,16 @@ import {
 } from "./clock-variants";
 
 const INITIAL_HOUR_ROTATION = 120;
+const SPRING_CONFIG = {
+  type: "spring",
+  stiffness: 250,
+  damping: 25,
+  mass: 1.2,
+};
 
 export default function ClockAnimation() {
   const [scope, animateVariant, animate] = useAnimateVariant();
+  const hasClickedRef = useRef(false);
 
   useEffect(() => {
     animateVariant('[data-animate="bells"]', bellsVariants.idle);
@@ -29,35 +36,89 @@ export default function ClockAnimation() {
 
   const animateClockVariant = (variant) => {
     const animations = [
-      animateVariant("[data-animate='clock']", clockVariants[variant]),
+      animateVariant(
+        "[data-animate='clock']",
+        clockVariants[variant] ?? clockVariants.initial,
+      ),
       animateVariant(
         "[data-animate='clock-and-bells']",
-        clockAndBellsVariants[variant],
+        clockAndBellsVariants[variant] ?? clockAndBellsVariants.initial,
       ),
-      animateVariant('[data-animate="bells"]', bellsVariants[variant]),
+      animateVariant(
+        '[data-animate="bells"]',
+        bellsVariants[variant] ?? bellsVariants.initial,
+      ),
       ...Array.from({ length: 2 }, (_, i) =>
         animateVariant(
           `[data-animate="bell"][data-index='${i}']`,
           typeof bellVariants[variant] === "function"
             ? bellVariants[variant](i)
-            : bellVariants[variant],
+            : (bellVariants[variant] ?? bellVariants.initial),
         ),
       ),
       animateVariant(
         '[data-animate="background"]',
-        backgroundVariants[variant],
+        backgroundVariants[variant] ?? backgroundVariants.initial,
       ),
     ].filter(Boolean);
 
     return Promise.all(animations);
   };
 
+  const animateClockHands = (hourRotation, minuteRotation) => {
+    animate(
+      "[data-animate='hour-hand']",
+      {
+        transform: `rotate(${hourRotation}deg)`,
+      },
+      SPRING_CONFIG,
+    );
+    animate(
+      "[data-animate='minute-hand']",
+      {
+        transform: `rotate(${minuteRotation}deg)`,
+      },
+      SPRING_CONFIG,
+    );
+  };
+
   const handleMouseEnter = () => {
     animateClockVariant("hover");
   };
 
-  const handleMouseLeave = () => {
-    animateClockVariant("initial");
+  const handleMouseLeave = async () => {
+    hasClickedRef.current = false;
+    animateClockHands(INITIAL_HOUR_ROTATION, 0);
+    await animateClockVariant("initial");
+    animateVariant('[data-animate="bells"]', bellsVariants.idle);
+  };
+
+  const handleClick = () => {
+    if (!hasClickedRef.current) {
+      hasClickedRef.current = true;
+      animateClockVariant("click");
+
+      const now = new Date();
+      const hours = now.getHours() % 12;
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      // Calculate rotations (0 degrees is at 12 o'clock position)
+      // Hour hand: moves 30 degrees per hour (360/12) plus 0.5 degrees per minute
+      const newHourRotation = hours * 30 + minutes * 0.5;
+
+      // Minute hand: moves 6 degrees per minute (360/60)
+      const newMinuteRotation = minutes * 6 + seconds * 0.1;
+
+      const hourSpins = 1;
+      const minuteSpins = 2;
+      const hourWithSpins = 360 * hourSpins + newHourRotation;
+      const minuteWithSpins = 360 * minuteSpins + newMinuteRotation;
+
+      animateClockHands(hourWithSpins, minuteWithSpins);
+    } else {
+      animateClockVariant("scale-click");
+    }
   };
 
   return (
@@ -73,8 +134,13 @@ export default function ClockAnimation() {
         ref={scope}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
+        onClick={handleClick}
       >
-        <g data-animate="background" filter="url(#filter7_clock_359_1453)">
+        <g
+          data-animate="background"
+          initial={backgroundVariants.initial}
+          filter="url(#filter7_clock_359_1453)"
+        >
           <path
             d="M86.0337 0.868621C128.43 6.67762 158.875 40.0266 154.034 75.3566C152.498 86.5686 147.592 96.6336 140.254 104.964C134.113 111.937 132.037 122.368 137.526 129.865L139.354 132.361C139.858 133.052 140.226 133.835 140.436 134.665C141.863 140.348 135.764 144.958 130.686 142.033L109.869 130.044C107.05 128.419 103.811 127.672 100.565 127.897L98.1097 128.067C88.7577 129.878 78.7507 130.213 68.5047 128.809C26.1097 123 -4.33427 89.6506 0.505733 54.3216C5.34673 18.9916 43.6387 -4.93938 86.0337 0.868621Z"
             fill="#F8F8F8"
@@ -84,8 +150,12 @@ export default function ClockAnimation() {
         <g data-animate="clock-and-bells">
           <g data-animate="clock">
             <circle cx="76.6995" cy="69.0189" r="22.93" fill="#989898" />
-            <line
+            <motion.line
               data-animate="minute-hand"
+              initial={{
+                transform: `rotate(0deg)`,
+                transformOrigin: "0% 100%",
+              }}
               x1="76.3175"
               y1="69.5132"
               x2="78.0647"
@@ -94,8 +164,12 @@ export default function ClockAnimation() {
               strokeLinecap="round"
               stroke="#F8F8F8"
             />
-            <line
+            <motion.line
               data-animate="hour-hand"
+              initial={{
+                transformOrigin: "0% 100%",
+                transform: `rotate(${INITIAL_HOUR_ROTATION}deg)`,
+              }}
               x1="76.3174"
               y1="69.5132"
               x2="77.5886"
@@ -103,11 +177,6 @@ export default function ClockAnimation() {
               strokeWidth="4.9"
               strokeLinecap="round"
               stroke="#F8F8F8"
-              style={{
-                transformBox: "fill-box",
-                transformOrigin: "0% 100%",
-                transform: `rotate(${INITIAL_HOUR_ROTATION}deg)`,
-              }}
             />
           </g>
 

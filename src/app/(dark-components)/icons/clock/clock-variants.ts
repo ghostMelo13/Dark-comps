@@ -18,6 +18,30 @@ const backgroundVariants = {
       ease: easeOut,
     }
   },
+  click: {
+    transform: [
+      "rotate(-3deg) scale(1)",
+      "rotate(-8deg) scale(0.98)",
+      "rotate(-6deg) scale(1)",
+    ],
+    transition: {
+      duration: 0.4,
+      ease: easeOut,
+    },
+  },
+  "scale-click": {
+    transform: [
+      "rotate(-6deg) scale(1)",
+      "rotate(-6deg) scale(0.98)",
+      "rotate(-6deg) scale(1.015)",
+      "rotate(-6deg) scale(1)",
+    ],
+    transition: {
+      duration: 0.4,
+      times: [0, 0.25, 0.6, 1],
+      ease: "easeOut",
+    },
+  },
 }
 
 const clockVariants = {
@@ -81,7 +105,33 @@ const clockAndBellsVariants = {
       duration: 0.3,
       ease: easeOut,
     }
-  }
+  },
+  click: {
+    transform: [
+      "translateY(0px) rotate(0deg) scale(1)",
+      "translateY(0px) rotate(-10deg) scale(0.95)",
+      "translateY(0px) rotate(-8deg) scale(1.03)",
+      "translateY(0px) rotate(-8deg) scale(1)",
+    ],
+    transition: {
+      duration: 0.4,
+      times: [0, 0.25, 0.6, 1],
+      ease: easeOut,
+    },
+  },
+  "scale-click": {
+    transform: [
+      "translateY(0px) rotate(-8deg) scale(1)",
+      "translateY(0px) rotate(-8deg) scale(0.95)",
+      "translateY(0px) rotate(-8deg) scale(1.03)",
+      "translateY(0px) rotate(-8deg) scale(1)",
+    ],
+    transition: {
+      duration: 0.4,
+      times: [0, 0.25, 0.6, 1],
+      ease: "easeOut",
+    },
+  },
 };
 
 const bellVariants = {
