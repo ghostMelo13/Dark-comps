@@ -138,7 +138,7 @@ export default function ClockAnimation() {
           onMouseLeave={handleMouseLeave}
           onClick={handleClick}
         >
-          <g
+          <motion.g
             data-animate="background"
             initial={backgroundVariants.initial}
             filter="url(#filter7_clock_359_1453)"
@@ -147,7 +147,7 @@ export default function ClockAnimation() {
               d="M86.0337 0.868621C128.43 6.67762 158.875 40.0266 154.034 75.3566C152.498 86.5686 147.592 96.6336 140.254 104.964C134.113 111.937 132.037 122.368 137.526 129.865L139.354 132.361C139.858 133.052 140.226 133.835 140.436 134.665C141.863 140.348 135.764 144.958 130.686 142.033L109.869 130.044C107.05 128.419 103.811 127.672 100.565 127.897L98.1097 128.067C88.7577 129.878 78.7507 130.213 68.5047 128.809C26.1097 123 -4.33427 89.6506 0.505733 54.3216C5.34673 18.9916 43.6387 -4.93938 86.0337 0.868621Z"
               fill="#F8F8F8"
             />
-          </g>
+          </motion.g>
 
           <g data-animate="clock-and-bells">
             <g data-animate="clock">
