@@ -1,11 +1,22 @@
 import { useAnimate } from "motion/react";
 import { useCallback } from "react";
 
-export function useAnimateVariant() {
-  const [scope, animate] = useAnimate();
+type UseAnimateReturn = ReturnType<typeof useAnimate<SVGGElement>>;
 
-  const animateVariant = useCallback(
-    (selector: any, variant: any) => {
+export type AnimateVariantFn = (
+  selector: string,
+  variant: any,
+) => ReturnType<UseAnimateReturn[1]> | undefined;
+
+export function useAnimateVariant(): [
+  UseAnimateReturn[0],
+  AnimateVariantFn,
+  UseAnimateReturn[1],
+] {
+  const [scope, animate] = useAnimate<SVGGElement>();
+
+  const animateVariant = useCallback<AnimateVariantFn>(
+    (selector, variant) => {
       if (!variant) return;
       const { transition, ...values } = variant;
       return animate(selector, values, transition ?? {
@@ -15,7 +26,7 @@ export function useAnimateVariant() {
         mass: 4,
       });
     },
-    [animate]
+    [animate],
   );
 
   return [scope, animateVariant, animate];

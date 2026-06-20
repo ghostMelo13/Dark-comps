@@ -1,4 +1,6 @@
-import { easeInOut, easeOut, linear } from "motion/react";
+import { easeInOut, easeOut } from "motion/react";
+
+const linear = (t: number) => t;
 
 const REPEAT_DELAY = 2;
 const CLOCK_CENTER = "76.3174px 69.5132px";
@@ -155,6 +157,16 @@ const bellVariants = {
     },
   }),
 };
+
+export type ClockAnimationVariant = keyof typeof clockAndBellsVariants;
+
+export function resolveVariant<T extends { initial: unknown }>(
+  variants: T,
+  variant: ClockAnimationVariant,
+) {
+  const key = variant as keyof T;
+  return variants[key] ?? variants.initial;
+}
 
 export {
   backgroundVariants,

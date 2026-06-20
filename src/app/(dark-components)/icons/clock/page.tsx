@@ -16,6 +16,8 @@ import {
   clockVariants,
   clockAndBellsVariants,
   bellVariants,
+  type ClockAnimationVariant,
+  resolveVariant,
 } from "./clock-variants";
 
 const INITIAL_HOUR_ROTATION = 120;
@@ -24,7 +26,7 @@ const SPRING_CONFIG = {
   stiffness: 250,
   damping: 25,
   mass: 1.2,
-};
+} as const;
 
 export default function ClockAnimation() {
   const [scope, animateVariant, animate] = useAnimateVariant();
@@ -34,38 +36,37 @@ export default function ClockAnimation() {
     animateVariant('[data-animate="bells"]', bellsVariants.idle);
   }, [animateVariant]);
 
-  const animateClockVariant = (variant) => {
+  const animateClockVariant = (variant: ClockAnimationVariant) => {
     const animations = [
       animateVariant(
         "[data-animate='clock']",
-        clockVariants[variant] ?? clockVariants.initial,
+        resolveVariant(clockVariants, variant),
       ),
       animateVariant(
         "[data-animate='clock-and-bells']",
-        clockAndBellsVariants[variant] ?? clockAndBellsVariants.initial,
+        resolveVariant(clockAndBellsVariants, variant),
       ),
       animateVariant(
         '[data-animate="bells"]',
-        bellsVariants[variant] ?? bellsVariants.initial,
+        resolveVariant(bellsVariants, variant),
       ),
-      ...Array.from({ length: 2 }, (_, i) =>
-        animateVariant(
+      ...Array.from({ length: 2 }, (_, i) => {
+        const bellVariant = resolveVariant(bellVariants, variant);
+        return animateVariant(
           `[data-animate="bell"][data-index='${i}']`,
-          typeof bellVariants[variant] === "function"
-            ? bellVariants[variant](i)
-            : (bellVariants[variant] ?? bellVariants.initial),
-        ),
-      ),
+          typeof bellVariant === "function" ? bellVariant(i) : bellVariant,
+        );
+      }),
       animateVariant(
         '[data-animate="background"]',
-        backgroundVariants[variant] ?? backgroundVariants.initial,
+        resolveVariant(backgroundVariants, variant),
       ),
     ].filter(Boolean);
 
     return Promise.all(animations);
   };
 
-  const animateClockHands = (hourRotation, minuteRotation) => {
+  const animateClockHands = (hourRotation: number, minuteRotation: number) => {
     animate(
       "[data-animate='hour-hand']",
       {
